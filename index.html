@@ -278,7 +278,7 @@ html.cc .stage:hover .dragb{opacity:0}
 .intro p{font-size:var(--f3);line-height:1.5;margin:0 0 var(--s2);max-width:46ch}
 .langs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s1) 0 0;padding:0;list-style:none}
 .toyA{align-self:flex-start;margin-left:-2%}
-@media(min-width:901px){.tl.more{-webkit-mask-image:none;mask-image:none}.aleft{align-self:stretch;position:relative}.apin{position:static;height:100%}.apin .intro{position:relative;z-index:1;max-width:400px;padding-top:calc(1.2*var(--f1) + var(--s2) + var(--rule) + var(--s3))}.toyA{position:absolute;left:0;top:0;margin-left:0;z-index:0}}
+@media(min-width:901px){.tl.more{-webkit-mask-image:none;mask-image:none}.aleft{align-self:stretch;position:relative}.apin{position:static;height:100%}.apin .intro{position:relative;z-index:1;padding-top:calc(1.2*var(--f1) + var(--s2) + var(--rule) + var(--s3))}.toyA{position:absolute;left:0;top:0;margin-left:0;z-index:0}}
 .tl{list-style:none;margin:0;padding:0 var(--s3) 0 0;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto}
 .tl.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
 .tl li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:var(--gap);padding:var(--s3) 0;border-top:var(--rule) solid var(--ink)}
@@ -342,6 +342,7 @@ html.cc .stage:hover .dragb{opacity:0}
 .case .n{font-weight:700;font-size:var(--f1)}
 .case h4{font-size:var(--f4);transition:transform .35s ease}
 .case .sum:hover h4{transform:translateX(8px)}
+
 .case .k{font-size:var(--f1);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);text-align:right;max-width:32ch}
 .pm{width:var(--btn);height:var(--btn);border:var(--rule) solid var(--ink);position:relative;transition:background .2s}
 .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
@@ -393,7 +394,13 @@ html.cc .stage:hover .dragb{opacity:0}
 
 <!-- ============ MOOD: colour between Work and Education ============ -->
 <style>
-.mood{position:relative;background:var(--bg);overflow:hidden;display:grid;grid-template-rows:auto auto;padding-top:var(--s6)}
+.mood{position:relative;background:var(--ink);color:var(--bg);overflow:hidden;min-height:100svh;display:grid;align-content:center;padding:calc(var(--nav) + var(--s6)) var(--pad) var(--s8)}
+.stmt{position:relative}.stmt .eyebrow{margin-bottom:var(--s4)}
+.stx{font-size:min(6.6vw,13vh);line-height:.98;margin:0;white-space:nowrap}
+@media(max-width:900px){.stx{font-size:8.4vw;white-space:normal}}
+.shint{margin:var(--s6) 0 0;font-size:var(--f1);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(240,238,235,.55)}
+.mood.pt .stx{color:transparent}
+@media(hover:none){.shint{display:none}}
 .mstrip{display:flex;gap:clamp(4px,.9vw,14px);align-items:flex-start;padding:0 var(--pad)}
 .mf{display:block;flex:var(--w) 1 0;min-width:0;aspect-ratio:var(--ar);padding:0;border:0;background:#ddd;overflow:hidden;cursor:pointer;will-change:transform}
 .mf img{display:block;width:100%;height:100%;object-fit:cover}
@@ -414,25 +421,15 @@ html.cc .stage:hover .dragb{opacity:0}
 @media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
 </style>
 <i class="mk" data-for="mood"></i><section class="mood stack" id="mood" aria-label="Behind every project">
-  <div class="mstrip" id="mstrip"><button type="button" class="mf" data-z="2" style="--w:1.3;--ar:1.188" aria-label="Syoss: see the work"><img src="site/mood/l1.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="mf" data-z="2" style="--w:1.0;--ar:0.781" aria-label="Persil creatures: see the work"><img src="site/mood/m1.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="mf" data-z="2" style="--w:1.45;--ar:1.694" aria-label="Schleich: see the work"><img src="site/mood/l3.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="mf" data-z="3" style="--w:1.75;--ar:0.889" aria-label="Torino Mandel: see the work"><img src="site/mood/m2.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="mf" data-z="3" style="--w:1.3;--ar:1.682" aria-label="Fischer: see the work"><img src="site/mood/l5.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" class="mf" data-z="3" style="--w:1.05;--ar:0.928" aria-label="Ravensburger: see the work"><img src="site/mood/m9.jpg" alt="" loading="lazy" draggable="false"></button></div>
-  <p class="mtxt">Behind every project there is a child&rsquo;s <b>curiosity</b>, personal <b>engagement</b> and a <b>result</b> I can stand behind. I believe no business KPI &ndash; and no small miracle &ndash; ever happens alone: it takes a <b>team</b>, hard work with gritted teeth, and a <b>human</b> way of working together.</p>
-  
+  <div class="stmt" id="stmt">
+    <p class="eyebrow">Behind every project</p>
+    <p class="disp stx"><span>Curiosity</span><span>,</span></p>
+    <p class="disp stx"><span>engagement</span></p>
+    <p class="disp stx"><span>and</span> <span>a</span> <span>human</span> <span>way.</span></p>
+    <p class="shint" aria-hidden="true">Move your cursor over the words</p>
+  </div>
 </section>
-<script>
-(()=>{const fs=[...document.querySelectorAll('.mf')],st=document.getElementById('mstrip'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- fs.forEach(f=>f.addEventListener('click',()=>{pick(+f.dataset.z);toWork()}));
- /* the pictures lag behind the scroll on springs and stretch a little, then snap back */
- if(reduce)return;
- const K=[.5,.85,.35,1,.6,.8],P=fs.map(()=>0),V=fs.map(()=>0);let ly=scrollY,raf=0;
- const tick=()=>{raf=0;const y=scrollY,dy=y-ly;ly=y;const r=st.getBoundingClientRect(),vis=r.bottom>-300&&r.top<innerHeight+300;let live=false;
-  fs.forEach((f,i)=>{if(vis)P[i]-=dy*K[i]*1.1;P[i]=Math.max(-190,Math.min(190,P[i]));V[i]=(V[i]-P[i]*.075)*.8;P[i]+=V[i];
-   if(Math.abs(P[i])<.15&&Math.abs(V[i])<.15){P[i]=0;V[i]=0}else live=true;
-   const sc=1+Math.min(Math.abs(P[i])/(380+i%3*120),.17);f.style.transformOrigin=P[i]>0?'50% 100%':'50% 0';
-   f.style.transform=P[i]?`translateY(${P[i].toFixed(1)}px) scaleY(${sc.toFixed(3)})`:''});
-  if(live)raf=requestAnimationFrame(tick)};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
-})();
-</script>
+
 
 <!-- ============ EDUCATION & WORKSHOPS ============ -->
 <style>
@@ -559,23 +556,26 @@ footer{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:s
 </section>
 
 <script>
-/* Skills block: the words are drawn as a grid of dots; where the cursor passes, the dots scatter along its path and spring back */
-(()=>{const sec=document.getElementById('brk'),wrap=document.getElementById('brkt');if(!sec||!wrap)return;
+/* Big statements are drawn as a grid of dots; where the cursor passes, the dots scatter along its path and spring back.
+   Words in a black box (.hl) get light dots, the rest takes the text colour. */
+const dotText=(sec,wrap,cls)=>{if(!sec||!wrap)return;
 const cv=document.createElement('canvas');cv.className='brkc';cv.setAttribute('aria-hidden','true');sec.appendChild(cv);const c=cv.getContext('2d');
-let N=0,HX,HY,X,Y,VX,VY,W=0,H=0,dpr=1,col='#f0eeeb',step=5,dot=2,R=110,mx=-1e5,my=-1e5,pmx=null,pmy=null,mvx=0,mvy=0,raf=0,vis=false,built=false;
+let N=0,HX,HY,X,Y,VX,VY,K,W=0,H=0,dpr=1,cols=['#000','#fff'],step=5,dot=2,R=110,mx=-1e5,my=-1e5,pmx=null,pmy=null,mvx=0,mvy=0,raf=0,vis=false,built=false;
 const build=()=>{const r=sec.getBoundingClientRect();if(r.width<10)return;W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
- const sp=[...wrap.querySelectorAll('span')];if(!sp.length)return;const cs=getComputedStyle(sp[0]),fs=parseFloat(cs.fontSize);col=getComputedStyle(wrap).color;
- const o=document.createElement('canvas');o.width=Math.ceil(W);o.height=Math.ceil(H);const g=o.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';
+ sec.classList.remove(cls);const sp=[...wrap.querySelectorAll('.disp span')];if(!sp.length)return;const cs=getComputedStyle(sp[0]),fs=parseFloat(cs.fontSize);
+ const plain=sp.find(x=>!x.classList.contains('hl')),hl=sp.find(x=>x.classList.contains('hl'));cols=[getComputedStyle(plain||sp[0]).color,hl?getComputedStyle(hl).color:'#fff'];
+ const o=document.createElement('canvas');o.width=Math.ceil(W);o.height=Math.ceil(H);const g=o.getContext('2d',{willReadFrequently:true});
  g.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;if('fontStretch' in g)g.fontStretch='expanded';
- sp.forEach(s=>{const b=s.getBoundingClientRect(),t=s.textContent.toUpperCase(),m=g.measureText(t),a=m.fontBoundingBoxAscent||fs*.9,d=m.fontBoundingBoxDescent||fs*.22;
-  g.save();g.translate(b.left-r.left,b.top-r.top+b.height*a/(a+d));g.scale(b.width/(m.width||1),1);g.fillText(t,0,0);g.restore()});
+ sp.forEach(s=>{const b=s.getBoundingClientRect(),st=getComputedStyle(s),pl=parseFloat(st.paddingLeft)||0,pr=parseFloat(st.paddingRight)||0,t=s.textContent.toUpperCase(),m=g.measureText(t),a=m.fontBoundingBoxAscent||fs*.9,d=m.fontBoundingBoxDescent||fs*.22;
+  g.fillStyle=s.classList.contains('hl')?'#f00':'#0f0';
+  g.save();g.translate(b.left-r.left+pl,b.top-r.top+b.height*a/(a+d));g.scale((b.width-pl-pr)/(m.width||1),1);g.fillText(t,0,0);g.restore()});
  step=Math.max(4,Math.round(fs/22));dot=Math.max(1.6,step*.42);R=Math.max(80,fs*.85);
  const im=g.getImageData(0,0,o.width,o.height).data,pts=[];
- for(let y=step/2|0;y<o.height;y+=step)for(let x=step/2|0;x<o.width;x+=step)if(im[(y*o.width+x)*4+3]>110)pts.push(x,y);
- N=pts.length/2;HX=new Float32Array(N);HY=new Float32Array(N);X=new Float32Array(N);Y=new Float32Array(N);VX=new Float32Array(N);VY=new Float32Array(N);
- for(let i=0;i<N;i++){HX[i]=X[i]=pts[2*i];HY[i]=Y[i]=pts[2*i+1]}
- built=N>0;sec.classList.toggle('pt',built);draw()};
-const draw=()=>{c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.fillStyle=col;const h=dot/2;for(let i=0;i<N;i++)c.fillRect(X[i]-h,Y[i]-h,dot,dot)};
+ for(let y=step/2|0;y<o.height;y+=step)for(let x=step/2|0;x<o.width;x+=step){const q=(y*o.width+x)*4;if(im[q+3]>110)pts.push(x,y,im[q]>im[q+1]?1:0)}
+ N=pts.length/3;HX=new Float32Array(N);HY=new Float32Array(N);X=new Float32Array(N);Y=new Float32Array(N);VX=new Float32Array(N);VY=new Float32Array(N);K=new Uint8Array(N);
+ for(let i=0;i<N;i++){HX[i]=X[i]=pts[3*i];HY[i]=Y[i]=pts[3*i+1];K[i]=pts[3*i+2]}
+ built=N>0;sec.classList.toggle(cls,built);draw()};
+const draw=()=>{c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);const h=dot/2;for(let k=0;k<2;k++){c.fillStyle=cols[k];for(let i=0;i<N;i++)if(K[i]===k)c.fillRect(X[i]-h,Y[i]-h,dot,dot)}};
 const tick=()=>{raf=0;if(!built)return;const R2=R*R,sp=Math.min(60,Math.hypot(mvx,mvy));let e=0;
  for(let i=0;i<N;i++){let x=X[i],y=Y[i],vx=VX[i],vy=VY[i];const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;
   if(d2<R2&&sp>.3){const d=Math.sqrt(d2)||1,f=(1-d/R)*(1-d/R);vx+=(mvx*.32+dx/d*sp*.12-dy/d*sp*.1)*f;vy+=(mvy*.32+dy/d*sp*.12+dx/d*sp*.1)*f}
@@ -587,7 +587,9 @@ sec.addEventListener('pointerleave',()=>{pmx=pmy=null;mx=my=-1e5;go()});
 new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!built)build();if(vis)go()})).observe(sec);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vis)build();else built=false},150)});
 if(document.fonts)document.fonts.ready.then(()=>{if(vis)build();else built=false});
-})();
+};
+dotText(document.getElementById('brk'),document.getElementById('brkt'),'pt');
+dotText(document.getElementById('mood'),document.getElementById('stmt'),'pt');
 </script>
 <canvas class="flyer" id="flyer" aria-hidden="true"></canvas>
 <style>.flyer{position:fixed;inset:0;z-index:45;pointer-events:none;width:100vw;height:100vh;mix-blend-mode:multiply}</style>
@@ -904,12 +906,13 @@ const sizeToys=()=>{
  const pin=document.getElementById('apin'),intro=document.getElementById('intro');
  let S=0,side=false;
  if(wide){const al=document.querySelector('.aleft').getBoundingClientRect(),want=Math.min(innerHeight*.52,al.height*.92);
-  intro.style.maxWidth=Math.max(300,Math.min(400,al.width-want*.46-24))+'px';
+  intro.style.maxWidth='';
   const ir=intro.getBoundingClientRect(),
   sec=document.getElementById('education').getBoundingClientRect(),b=document.getElementById('certAll').getBoundingClientRect(),
   wSide=al.width-ir.width-24,sideS=Math.min(wSide/.5,al.height*.92),belowS=al.bottom-ir.bottom-16,
-  eduS=b.top-sec.top-72-10;side=sideS>belowS;
-  S=Math.max(150,Math.min(innerHeight*.52,side?sideS:belowS,eduS));
+  eduS=b.top-sec.top-72-10;side=false;
+  /* she stays under the text on the left; the jump film is 305px tall at its source, so she never grows past ~1.05x of it */
+  S=Math.max(120,Math.min(innerHeight*.52,belowS,eduS,320));
   /* About: feet on the bottom line of the column, beside the text if there is room, otherwise under it */
   const hA=S*tA.m.h/(tA.m.feet-tA.m.top),wA=hA*tA.m.w/tA.m.h,bw=S*.46,cxA=side?al.width-bw/2:bw/2+4;
   tA.el.style.height=hA+'px';tA.el.style.top=(al.height-hA*tA.m.feet/tA.m.h)+'px';tA.el.style.left=(cxA-wA*tA.m.cx/tA.m.w)+'px';
