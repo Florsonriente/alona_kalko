@@ -866,7 +866,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;go()},{passive:true
 /* Trail: as the cursor moves, frames from the work drop in behind it one after another and fade away.
    On touch screens they draw a slow figure-eight on their own while the section is in view. */
 (()=>{const sec=document.getElementById('trail');if(!sec)return;
-const L=['inno-hair-1','miles-2','creatures-1','inno-hair-3','listerine-1','schleich-5','syoss-8','inno-hair-5','torino','weleda','creatures-2','inno-hair-2','schleich-2','syoss-26','inno-hair-6','miles-6','schleich-6','inno-hair-4','blutspende-2'].map(n=>'site/work/'+n+'.jpg');
+const L=['inno-hair-1','miles-2','inno-hair-4','blutspende-5','inno-hair-3','creatures-2','blutspende-2','schleich-4','inno-hair-6','inno-hair-5','listerine-1','torino','creatures-1','schleich-5','syoss-8','blutspende-3','weleda','inno-hair-2','schleich-1','schleich-2','syoss-26','miles-6','minimalism-2','schleich-6'].map(n=>'site/trail/'+n+'.jpg');
 const N=14,pool=[];for(let i=0;i<N;i++){const im=document.createElement('img');im.className='timg';im.alt='';im.decoding='async';sec.appendChild(im);pool.push(im)}
 let k=0,z=10,lx=null,ly=null,loaded=false,vis=false;const touch=matchMedia('(hover:none)').matches;
 const load=()=>{if(loaded)return;loaded=true;L.forEach(u=>{const i=new Image();i.src=u})};
