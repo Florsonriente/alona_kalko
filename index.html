@@ -115,7 +115,7 @@ html.locked #gate{display:grid;position:fixed;inset:0;z-index:9999;place-items:c
 </style>
 <header class="nav">
   <a class="me" href="#top">Alona Kalko</a>
-  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#education">Education</a><a href="#feedback">Awards</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#education">Education</a><a href="#feedback">Awards</a><a href="#contact">Contact</a></nav>
 </header>
 
 <!-- ============ HERO ============ -->
@@ -391,6 +391,70 @@ html.cc .stage:hover .dragb{opacity:0}
  .f{grid-template-columns:1fr}
 }
 </style>
+<i class="mk" data-for="skills"></i><section class="skillsS stack flow" id="skills" aria-label="Skills and tools">
+  <p class="eyebrow">Skills</p>
+  <h2 class="disp">What I bring<span class="ld">.</span></h2>
+  <div class="skc">
+    <div class="skcol">
+      <h3>Brand management</h3>
+      <ul>
+        <li>Brand strategy and positioning</li>
+        <li>Consumer insights, market research and analytics</li>
+        <li>Budgets, P&amp;L and KPI tracking</li>
+        <li>Leading teams, agencies and cross-functional projects</li>
+      </ul>
+      <p class="sktl">Tools</p>
+      <p class="sktags"><span>Excel</span><span>PowerPoint</span><span>Market research</span><span>Sales &amp; media analytics</span></p>
+    </div>
+    <div class="skcol">
+      <h3>Web</h3>
+      <ul>
+        <li>Design and build in one hand, from layout to launch</li>
+        <li>WordPress sites for agencies and clients</li>
+        <li>Coded sites built with Claude Code from references</li>
+        <li>Deployment and versioning</li>
+      </ul>
+      <p class="sktl">Tools</p>
+      <p class="sktags"><span>WordPress</span><span>HTML &amp; CSS</span><span>JavaScript</span><span>Claude Code</span><span>GitHub</span><span>Vercel</span></p>
+    </div>
+    <div class="skcol">
+      <h3>AI &amp; art direction</h3>
+      <ul>
+        <li>Key visuals and big ideas for pitches</li>
+        <li>Moodboards and storyboards</li>
+        <li>AI production and post-production</li>
+      </ul>
+      <p class="sktl">Tools</p>
+      <p class="sktags"><span>Midjourney</span><span>Higgsfield</span><span>Nano Banana</span><span>Seedance</span><span>Kling AI</span><span>Photoshop</span></p>
+    </div>
+    <div class="skcol">
+      <h3>Creative thinking</h3>
+      <ul>
+        <li>Finding the insight behind the brief</li>
+        <li>Wide, open thinking, from idea to copy</li>
+        <li>Confident in front of a room, from stage to pitch</li>
+        <li>Five languages, at home in multicultural teams</li>
+      </ul>
+      <p class="sktl">Languages</p>
+      <p class="sktags"><span>Ukrainian</span><span>English C1</span><span>German C1</span><span>French B2</span><span>Spanish B1</span></p>
+    </div>
+  </div>
+</section>
+<style>
+.skillsS{padding:calc(var(--nav) + var(--s6)) var(--pad) var(--s8);background:var(--bg)}
+.skillsS h2.disp{margin:0 0 var(--s6);font-size:var(--f6);line-height:.9}
+.skc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.skcol h3{margin:0 0 var(--s3);padding:var(--s3) 0;border-block:var(--rule) solid var(--ink);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:var(--f4);line-height:1;letter-spacing:-.02em;min-height:calc(2lh + 2*var(--s3));display:flex;align-items:flex-end;box-sizing:border-box}
+.skcol ul{list-style:none;margin:0 0 var(--s4);padding:0}
+.skcol li{padding:var(--s2) 0;border-bottom:1px solid var(--hair);font-size:var(--f2);line-height:1.4}
+.sktl{margin:0 0 var(--s2);font-size:var(--f1);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.sktags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.sktags span{display:inline-block;padding:6px 12px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600;line-height:1.2}
+.sktags span:hover{background:var(--lime);border-color:var(--lime)}
+@media(max-width:1100px){.skc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.skc{grid-template-columns:1fr}}
+</style>
+
 <i class="mk" data-for="work"></i><section class="workS stack flow" id="work">
   <p class="eyebrow">Work</p>
   <h2 class="disp">Selected work <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.2 12.5 27.5 18.8 40 20 27.5 21.2 21.2 27.5 20 40 18.8 27.5 12.5 21.2 0 20 12.5 18.8 18.8 12.5 20 0Z"/></svg></h2>
@@ -742,6 +806,8 @@ const head=(h)=>{const sec=h.closest('section');if(!sec)return;h.classList.add('
 }
 </style>
 <style>
+.workS{padding-bottom:clamp(90px,16vh,200px)!important}
+@media(min-width:901px){.about{height:auto!important;min-height:100svh}.tl{overflow:visible!important;flex:none!important}.eduS{height:auto!important;min-height:100svh}.ecols{height:auto!important}.elist{overflow:visible!important;flex:none!important}.tl.more,.elist.more{-webkit-mask-image:none!important;mask-image:none!important}.sind{display:none!important}}
 /* the last screen: lime, with the dot letters that scatter under the cursor */
 .contact.pt .cmain h2{color:transparent}
 .contact .cmain{z-index:2}.contact .btns{position:relative;z-index:3}
@@ -815,6 +881,8 @@ const head=(h)=>{const sec=h.closest('section');if(!sec)return;h.classList.add('
 @media(prefers-reduced-motion:reduce){.brk .spark.s3{animation:none}}
 .certall{border-radius:999px}
 .nav.onlav{mix-blend-mode:normal;color:var(--ink)}
+/* the nav is simply black (white over the black curtain): no blended in-between colours */
+.nav{mix-blend-mode:normal!important;color:var(--ink)!important}.nav.ondark{color:#fff!important}
 </style>
 <script>
 /* the nav is drawn in "difference" mode; over lavender that turns olive, so it simply turns black there */
@@ -827,18 +895,19 @@ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(f)},{passive:true
 /* covered sections: a curtain of colour comes down while the next card slides up; its front edge breaks into
    dots that shimmer and run away from the cursor, so the section seems to dissolve rather than switch off */
 (()=>{const cl=v=>v<0?0:v>1?1:v,$=id=>document.getElementById(id);
-const P=[['mood','education','#cdee3b'],['brk','contact','#cdee3b']]
+const P=[['about','skills','#b9a6ff'],['mood','education','#cdee3b'],['education','feedback','#0d0d0d'],['brk','contact','#cdee3b']]
  .map(([a,b,c])=>{a=$(a);b=$(b);if(!a||!b)return null;const cv=document.createElement('canvas');cv.className='pfx';cv.setAttribute('aria-hidden','true');a.appendChild(cv);return {a,b,c,cv,x:cv.getContext('2d'),p:0,w:0,h:0}}).filter(Boolean);
 let mx=-1e5,my=-1e5,raf=0;
 const noise=(i,j,t)=>{const v=Math.sin(i*12.9898+j*78.233+t)*43758.5453;return v-Math.floor(v)};
-const draw=now=>{raf=0;const t=now/600;let live=false;
+const nav=document.querySelector('.nav'),NY=28;
+const draw=now=>{raf=0;const t=now/600;let live=false,dark=false;
  for(const o of P){if(innerWidth<=900){if(o.p){o.p=0;o.x.clearRect(0,0,o.w,o.h)}continue}
   const p=cl(1-o.b.getBoundingClientRect().top/innerHeight);
-  if(p<=0||p>=1){if(o.p!==p){o.p=p;const W=o.a.clientWidth,H=o.a.clientHeight;if(o.w!==W||o.h!==H){o.cv.width=o.w=W;o.cv.height=o.h=H}o.x.clearRect(0,0,W,H);if(p>=1){o.x.fillStyle=o.c;o.x.fillRect(0,0,W,H)}}continue}
+  if(p<=0||p>=1){if(o.p!==p){o.p=p;const W=o.a.clientWidth,H=o.a.clientHeight;if(o.w!==W||o.h!==H){o.cv.width=o.w=W;o.cv.height=o.h=H}o.x.clearRect(0,0,W,H);if(p>=1){o.x.fillStyle=o.c;o.x.fillRect(0,0,W,H)}}if(p>=1&&o.c==='#0d0d0d'){const r=o.a.getBoundingClientRect();if(r.top<=NY&&r.bottom>NY)dark=true}continue}
   o.p=p;live=true;const W=o.a.clientWidth,H=o.a.clientHeight;if(o.w!==W||o.h!==H){o.cv.width=o.w=W;o.cv.height=o.h=H}
   const x=o.x,edge=H*Math.min(1.2,p*1.35),band=H*.26,st=16,R=130,r0=st*.78;
   x.clearRect(0,0,W,H);x.fillStyle=o.c;
-  const solid=Math.max(0,edge-band*.15);x.fillRect(0,0,W,solid);
+  const solid=Math.max(0,edge-band*.15);if(o.c==='#0d0d0d'){const rr=o.a.getBoundingClientRect(),k2=rr.height/H||1;if(rr.top<=NY&&rr.top+solid*k2>NY)dark=true}x.fillRect(0,0,W,solid);
   const r=o.cv.getBoundingClientRect(),k=r.width/W||1,cx=(mx-r.left)/k,cy=(my-r.top)/k;
   x.beginPath();
   for(let j=Math.floor(solid/st);j*st<edge+band&&j*st<H;j++){const y0=j*st+st/2;
@@ -848,6 +917,7 @@ const draw=now=>{raf=0;const t=now/600;let live=false;
     if(d<R){const f=(1-d/R)**2;px+=dx/(d||1)*f*46;py+=dy/(d||1)*f*46;rad*=1-f*.6}
     x.moveTo(px+rad,py);x.arc(px,py,rad,0,6.283)}}
   x.fill()}
+ if(nav)nav.classList.toggle('ondark',dark);
  if(live)raf=requestAnimationFrame(draw)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
@@ -867,38 +937,37 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;go()},{passive:true
    On touch screens they draw a slow figure-eight on their own while the section is in view. */
 (()=>{const sec=document.getElementById('trail');if(!sec)return;
 const L=['inno-hair-1','miles-2','inno-hair-4','blutspende-5','inno-hair-3','creatures-2','blutspende-2','schleich-4','inno-hair-6','inno-hair-5','listerine-1','torino','creatures-1','schleich-5','syoss-8','blutspende-3','weleda','inno-hair-2','schleich-1','schleich-2','syoss-26','miles-6','minimalism-2','schleich-6'].map(n=>'site/trail/'+n+'.jpg');
-const N=14,pool=[];for(let i=0;i<N;i++){const im=document.createElement('img');im.className='timg';im.alt='';im.decoding='async';sec.appendChild(im);pool.push(im)}
+const N=24,pool=[];for(let i=0;i<N;i++){const im=document.createElement('img');im.className='timg';im.alt='';im.decoding='async';sec.appendChild(im);pool.push(im)}
 let k=0,z=10,lx=null,ly=null,loaded=false,vis=false;const touch=matchMedia('(hover:none)').matches;
 const load=()=>{if(loaded)return;loaded=true;L.forEach(u=>{const i=new Image();i.src=u})};
-const spawn=(x,y,dx,dy,keep)=>{const im=pool[k%N],src=L[k%L.length];k++;im.src=src;im.style.zIndex=++z;
+const spawn=(x,y,dx,dy,keep,op=1)=>{const im=pool[k%N],src=L[k%L.length];k++;im.src=src;im.style.zIndex=++z;
  const rot=(Math.random()*10-5).toFixed(1),tx=`translate(${x}px,${y}px) translate(-50%,-50%)`;
  im.getAnimations().forEach(a=>a.cancel());
  if(keep){/* the opening collage: they simply land and stay until the trail reuses them */
-  im.style.opacity=0;const go=()=>im.animate([{opacity:0,transform:tx+` scale(.7) rotate(${rot}deg)`},{opacity:1,transform:tx+` scale(1) rotate(${rot}deg)`}],{duration:700,delay:keep,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  im.style.opacity=0;const go=()=>im.animate([{opacity:0,transform:tx+` scale(.7) rotate(${rot}deg)`},{opacity:op,transform:tx+` scale(.86) rotate(${rot}deg)`}],{duration:700,delay:keep,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
   if(im.complete&&im.naturalWidth)go();else im.onload=()=>{im.onload=null;go()};return}
  const h=sec.clientHeight,fall=Math.random()<.45;
  if(fall){/* some of them drop all the way down towards the next block and only then go */
   const dy2=h-y+h*.25+Math.random()*h*.2,dx2=dx*.8+(Math.random()*80-40);
   im.animate([{opacity:0,transform:tx+` scale(.55) rotate(${rot}deg)`},{opacity:1,transform:tx+` scale(1) rotate(${rot}deg)`,offset:.12},{opacity:1,transform:tx+` translate(${dx*.3}px,${dy*.3}px) scale(1) rotate(${rot}deg)`,offset:.35},{opacity:1,transform:tx+` translate(${dx2*.7}px,${dy2*.8}px) scale(.96) rotate(${+rot*2.5}deg)`,offset:.88},{opacity:0,transform:tx+` translate(${dx2}px,${dy2}px) scale(.9) rotate(${+rot*3}deg)`}],{duration:2800,easing:'cubic-bezier(.45,0,.75,.3)',fill:'forwards'});return}
  im.animate([{opacity:0,transform:tx+` scale(.55) rotate(${rot}deg)`},{opacity:1,transform:tx+` scale(1) rotate(${rot}deg)`,offset:.15},{opacity:1,transform:tx+` translate(${dx*.5}px,${dy*.5}px) scale(1) rotate(${rot}deg)`,offset:.65},{opacity:0,transform:tx+` translate(${dx*.8}px,${dy*.8+70}px) scale(.82) rotate(${rot}deg)`}],{duration:2200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})};
-/* the screen is never empty: a loose collage is already there when you arrive */
-const SEED=[[.1,.22],[.86,.2],[.08,.84],[.92,.82],[.36,.9],[.62,.2]];let seeded=false;
-const seed=()=>{if(seeded)return;seeded=true;const w=sec.clientWidth,h=sec.clientHeight;
- /* a few already hang in the empty space under the project list, so the trail seems to begin up there */
- const top=sec.getBoundingClientRect().top,g=document.querySelector('#work .group:not([hidden])'),cs=g?[...g.querySelectorAll('.case')]:[],last=cs.length?cs[cs.length-1].getBoundingClientRect().bottom:top,gap=top-last;
- let d=0;if(gap>240){[[.16,.55],[.5,.38],[.84,.6]].forEach(([a,b],i)=>spawn(a*w,-gap*b,0,0,60+i*120));d=360}
- SEED.forEach(([a,b],i)=>spawn(a*w,b*h,0,0,d+120+i*110))};
+/* the screen is never empty: a dense trail is already lying above the headline when you arrive,
+   older frames fainter, the newest on top, as if someone had just moved the mouse across */
+let seeded=false;
+const seed=()=>{if(seeded)return;seeded=true;const w=sec.clientWidth,h=sec.clientHeight,n=12;
+ for(let i=0;i<n;i++){const t=i/(n-1),x=w*(.1+.8*t),y=h*(.16+.05*Math.sin(t*Math.PI*2.2)-.03*Math.cos(t*7)),op=i<4?.32+i*.12:1;
+  spawn(x,y,0,0,60+i*70,op)}};
 const at=(cx,cy)=>{const r=sec.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;
  if(lx===null){lx=x;ly=y;return}const dx=x-lx,dy=y-ly;
  if(Math.hypot(dx,dy)>Math.max(70,innerWidth*.055)){spawn(x,y,dx,dy);lx=x;ly=y}};
-/* the trail already starts in the empty lower part of Work, not only inside its own screen */
+/* the trail also runs in the space under the project list, never over the projects themselves */
 const work=document.getElementById('work'),busy='.case,.zbar,.ghead,.gintro,h2,.eyebrow,a,button';
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target;
- const caseOpen=work&&work.querySelector('.case.open');
- if(sec.contains(t)||(work&&!caseOpen&&work.contains(t)&&!(t.closest&&t.closest(busy))))at(e.clientX,e.clientY);else lx=ly=null},{passive:true});
-/* looking at a project: the trail steps aside, any frame lying over the list fades away */
-const clear=()=>pool.forEach(im=>{const a=im.getAnimations();if(!a.length&&getComputedStyle(im).opacity==='0')return;a.forEach(x=>x.pause());const o=getComputedStyle(im).opacity,tf=getComputedStyle(im).transform;a.forEach(x=>x.cancel());im.style.transform=tf;im.animate([{opacity:o},{opacity:0}],{duration:300,fill:'forwards'})});
+ if(sec.contains(t)||(work&&work.contains(t)&&!(t.closest&&t.closest(busy))))at(e.clientX,e.clientY);else lx=ly=null},{passive:true});
+/* opening a project or switching a tab: frames lying over the list fade away */
+const clear=()=>pool.forEach(im=>{const a=im.getAnimations();if(!a.length&&getComputedStyle(im).opacity==='0')return;const o=getComputedStyle(im).opacity,tf=getComputedStyle(im).transform;a.forEach(x=>x.cancel());im.style.transform=tf;im.animate([{opacity:o},{opacity:0}],{duration:300,fill:'forwards'})});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#work .case .sum,#work .zbar button'))clear()});
+/* touch screens: the frames draw a slow figure-eight on their own */
 let t0=0,ar=0;const auto=()=>{if(ar||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const st=performance.now();
  const f=now=>{ar=0;if(!vis)return;const t=(now-st)/1000,r=sec.getBoundingClientRect(),w=r.width,h=r.height;
   const x=w/2+Math.sin(t*.9)*w*.34,y=h/2+Math.sin(t*1.8)*h*.26;if(now-t0>260){t0=now;spawn(x,y,Math.cos(t*.9)*30,Math.cos(t*1.8)*30)}ar=requestAnimationFrame(f)};ar=requestAnimationFrame(f)};
@@ -919,9 +988,10 @@ const Z=[
 const W='site/work/';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CASES=[
- {z:0,t:'Gliss Kur',k:'Henkel · Hair care',sub:'Rebuilding a declining brand',role:'Junior Brand Manager, Hair Care, Henkel',task:'Stop the decline and win back market share.',prob:'Four years of decline against Pantene, L’Oréal and Head & Shoulders.',ins:'Conditioners were 40% of the brand’s business but only 15% of the market, and half of conditioner buyers also buy the same brand’s shampoo.',did:'Refocused on Express Repair conditioners: local consumer research and claims, new TVC and key visual, OOH, the brand’s first influencer campaign, and a new conditioner segment with sales and trade marketing.',sk:['Consumer research','Positioning','TVC & key visual','Media & OOH','Influencer marketing','Trade marketing'],res:'Decline reversed, market share 3.9% → 4.6%, +35% offtakes in project drugstores. Best Digital Practice and Best Global Sales Practice awards.',media:[{v:'gliss-kur'},{i:'gliss-kur-8'},{i:'gliss-kur-6'}]},
  {z:0,t:'Syoss',k:'Henkel · Hair care',sub:'Bringing trust back',role:'Brand Manager, Hair Care, Henkel',task:'Grow beyond promo-driven sales and rebuild trust in quality.',prob:'Flat share for years, growth only through promos, and consumers doubted the quality.',ins:'The brand needed a credible face. ONUKA, who merges folk and modern sound, matched Syoss’s professional, modern image.',did:'Built the business case and aligned HQ and budget holders; local shoot and claims, TVC and digital campaign, trade support, post-campaign focus groups.',sk:['Business case','Stakeholder management','Celebrity partnership','TVC & digital campaign','Focus groups'],res:'88% brand likability, 81% purchase intention (focus groups, 2018), Henkel’s first Silver Effie.',media:[{v:'syoss'},{i:'syoss-8'},{i:'syoss-20'},{i:'syoss-26'}]},
+ {z:0,t:'Gliss Kur',k:'Henkel · Hair care',sub:'Rebuilding a declining brand',role:'Junior Brand Manager, Hair Care, Henkel',task:'Stop the decline and win back market share.',prob:'Four years of decline against Pantene, L’Oréal and Head & Shoulders.',ins:'Conditioners were 40% of the brand’s business but only 15% of the market, and half of conditioner buyers also buy the same brand’s shampoo.',did:'Refocused on Express Repair conditioners: local consumer research and claims, new TVC and key visual, OOH, the brand’s first influencer campaign, and a new conditioner segment with sales and trade marketing.',sk:['Consumer research','Positioning','TVC & key visual','Media & OOH','Influencer marketing','Trade marketing'],res:'Decline reversed, market share 3.9% → 4.6%, +35% offtakes in project drugstores. Best Digital Practice and Best Global Sales Practice awards.',media:[{v:'gliss-kur'},{i:'gliss-kur-8'},{i:'gliss-kur-6'}]},
  {z:0,t:'Listerine',k:'Johnson & Johnson · Oral care',sub:'Expanding across Central Asia',role:'Junior Brand Manager, Oral Care, J&J',task:'Grow the brand across Central Asia.',prob:'Oral-care habits differed hugely from country to country.',ins:'One strategy would not fit all. Below 30% category penetration: build the category and trial. Above 30%: win switchers and loyalty.',did:'Launched with category education in low-penetration markets; medical opinion leaders and intensive promotions in established ones.',sk:['Market segmentation','Category building','Medical opinion leaders','Sales promotion'],res:'NTS ×2 through new markets, Brand Choice of the Year in Belarus, most recommended mouthwash by medical professionals in Kazakhstan.',media:[{i:'listerine-2'},{i:'listerine-1'}]},
+ {z:0,t:'Rothmans',k:'British American Tobacco · HoReCa events',sub:'Spirit of London: a brand felt without a single ad',role:'Marketing Trainee, British American Tobacco',task:'Move Rothmans into the premium segment through HoReCa.',prob:'Tobacco advertising was banned: the brand could not be shown or promoted directly at the events.',ins:'Rothmans is “of London”. Instead of the pack, bring London itself into the club: British club sound, the crown, the Union Jack.',did:'Developed the HoReCa event platform “Spirit of London” for club nights and a 3-day music open air in Crimea. Organised the events with the event agency, briefed the agency and consultants, created the whole event branding, found the DJs and ran the HoReCa marketing.',sk:['Event platform','HoReCa marketing','Agency briefing','Event branding','Compliant creative'],res:'The brand’s all-time record in event sales: 17,000 visitors, 8,000 contacts and 10,970 unit sales at the open air. 83% of guests linked “Spirit of London” to Rothmans, without any direct tobacco advertising.',media:[{i:'rothmans-collage'}]},
  {z:1,t:'Corgi breeder',k:'Claude & AI · Landing page',sub:'A landing page that improves CTR and builds trust',role:'Concept, design, UI/UX, content and build; built and deployed with Claude',task:'Increase puppy requests and reservations through clear, structured information.',did:'The page structure, concept and design layout, UI/UX. Created all videos and images, the animation effects and the 3D ball. Customer integration: an inquiry form linked to a Google Sheets table for the listings. Texts and translations (EN/UA), responsive design.',sk:['Concept','UI/UX','Information architecture','Copywriting','Animation','Google Sheets','Claude','Vercel'],res:'Live at corgi-breeder-ua.vercel.app.',media:[{i:'corgi-0'},{i:'corgi-2'},{i:'corgi-4'}],url:'https://corgi-breeder-ua.vercel.app/'},
  {z:1,t:'Painter’s web gallery',k:'HTML · CSS · GSAP · Claude',sub:'Let the paintings speak first',role:'Art direction, UI/UX and the paintings; built with Claude',task:'Show my oil paintings like an exhibition and answer a collector’s questions before they write.',prob:'The paintings lived in social feeds between everything else: no context, no prices, no way to commission a portrait.',did:'One question, one block: who she is, how she works, two series as a small exhibition, available artworks, exhibitions, commissions, contact. Scroll-driven gallery with GSAP; every road leads to one button: Make a request.',sk:['Art direction','UI/UX','Information architecture','HTML','CSS','GSAP','Claude','Vercel'],res:'Live at iamartist.vercel.app.',media:[{i:'artist-0'},{i:'artist-2'},{i:'artist-3'},{i:'artist-4'}],url:'https://iamartist.vercel.app/'},
  {z:1,t:'Sustainability project',k:'HTML · CSS · JavaScript',sub:'An interactive CO₂ experience',role:'Concept, design and code',did:'A scroll site: pick everyday habits, see the CO₂ you save, compare it to equivalents, get a personal score and check live air quality in any city.',sk:['HTML','CSS','JavaScript','API integration','Interaction design'],media:[{i:'minimalism-1'},{i:'minimalism-2'},{i:'minimalism-3'},{i:'minimalism-4'},{i:'minimalism-5'},{i:'minimalism-6'}],url:'https://florsonriente.github.io/redi/'},
@@ -929,7 +999,7 @@ const CASES=[
  {z:1,t:'FLAYR',k:'WordPress',sub:'Agency website',role:'Web UI/UX solutions, WordPress, CSS and JavaScript, forms and questionnaires, CRM integration',did:'A bilingual EN/DE site for a creative agency with production expertise: team, vision, portfolio, services.',sk:['WordPress','Bilingual site','Web design'],media:[{i:'flayr-1'},{i:'flayr-2'},{i:'flayr-3'}],url:'https://flayr.de/'},
  {z:3,t:'Ravensburger',k:'Key campaign idea',sub:'Talking to grown-ups, not just to their inner child',task:'A key campaign idea for Ravensburger games for adults (Match Me If You Can).',prob:'Every brand in the category already talks to “the inner child”. The idea needed a sharper angle.',ins:'Adults are still told the same lines we heard as kids, and play is the one place where they no longer apply.',did:'Flipped the phrases we all grew up with, “Du bist jetzt groß.”, “Ein großer Junge weint nicht.”, and answered each with “…es sei denn, du spielst.”',sk:['Creative concept','Copywriting','Key visuals'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'ravensburger-1'},{i:'ravensburger-2'},{i:'ravensburger-4'},{i:'ravensburger-5'},{i:'ravensburger-6'}]},
  {z:3,t:'MILES',k:'Key campaign idea',sub:'Making people switch in a crowded market',task:'A key campaign idea for MILES car sharing, up against SIXT share and Starcar.',ins:'People switch when the benefit is concrete: flexibility, easy access, a fair price and doing some good.',did:'Two routes: “Egal, was du tust, du tust es gut” for MILES Charity, and “Monster Flexible”, built around a pink monster mascot.',sk:['Creative concept','Campaign idea','Mascot','Key visuals'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'miles-1'},{i:'miles-4'},{i:'miles-5'},{i:'miles-2'},{i:'miles-3'},{i:'miles-6'}]},
- {z:3,t:'Fischer',k:'Key campaign idea',sub:'The screw gets the starring role',task:'A key campaign idea for fischer fixings.',prob:'Fixings are a low-interest category: nobody thinks about the dowel or the screw until something falls off the wall.',ins:'Everything people care about, from a family home to a basketball hoop or a climbing wall, starts with something being fixed well.',did:'Two routes: “Am Anfang war die Schraube. Was wir befestigen, wächst weiter.”, showing what grows from a good fixing, and “Kein Dübel ohne Schraube. Kein Halt ohne beide.”, with heroic, over-the-top moments where one screw saves the day.',sk:['Creative concept','Copywriting','AI key visuals'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'fischer-3'},{i:'fischer-4'},{i:'fischer-1'},{i:'fischer-2'}]},
+ {z:3,t:'Fischer',k:'Key campaign idea',sub:'The screw gets the starring role',task:'A key campaign idea for fischer fixings.',prob:'Fixings are a low-interest category: nobody thinks about the dowel or the screw until something falls off the wall.',ins:'Everything people care about, from a family home to a basketball hoop or a climbing wall, starts with something being fixed well.',did:'Two routes: “Am Anfang war die Schraube. Was wir befestigen, wächst weiter.”, showing what grows from a good fixing, and “Kein Dübel ohne Schraube. Kein Halt ohne beide.”: people buy fischer dowels but never the screws, so over-the-top heroes risk their lives to keep dowel and screw together.',sk:['Creative concept','Copywriting','AI key visuals'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'fischer-3'},{i:'fischer-4'},{i:'fischer-1'},{i:'fischer-2'}]},
  {z:3,t:'Blutspende SRK Schweiz',k:'Key campaign idea',sub:'Giving the evening a point',task:'A key campaign idea to win new, younger blood donors for Blutspende SRK Schweiz.',prob:'Young people know donating matters, but it never feels urgent. Their free time goes to screens and the sofa.',ins:'The hours we spend zapping, swiping and scrolling are hours we could spend doing something that truly matters.',did:'Two routes: “Statt zappen, swipen, scrollen: Spenden Sie Blut. Retten Sie Leben.”, with bold posters built from the screens we can’t put down, and “Jetzt endlich mal… was Sinnvolles tun?”, with warm illustrations of lazy evenings on the sofa.',sk:['Creative concept','Copywriting','Key visuals','Illustration'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'blutspende-1'},{i:'blutspende-4'},{i:'blutspende-2'},{i:'blutspende-3'},{i:'blutspende-5'}]},
  {z:3,t:'Torino Mandel',k:'Key campaign idea',sub:'So good, even the almond wants in',task:'A key campaign idea for Torino “So Nuts” almond chocolate.',ins:'The chocolate is so good that the almond itself wants to be in it.',did:'An almond character falls in love with the chocolate, bounces with excitement and jumps into the pack. Payoff: “So Nuts”.',sk:['Creative concept','Character','AI film'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{v:'torino'}]},
  {z:2,t:'Syoss',k:'Henkel · Campaign moodboards',sub:'The visual language of a new keratin range',task:'Moodboards for the launch of Syoss “You. Intensified.”, a new keratin range of care, colour and styling.',did:'Moodboards that set the tone: monumental dark spaces, flowing black fabric, a lone figure and glowing red keratin spheres.',sk:['Moodboards','Visual direction','AI imagery'],res:'My moodboards became part of the foundation of the campaign’s visual style.',link:{h:'https://www.syoss.de/you-intensified.html',l:'See the campaign ↗'},media:[{u:'https://dm.henkel-dam.com/is/content/henkel/Main_Header_Desktop_Mobile',p:'https://dm.henkel-dam.com/is/image/henkel/Main_Header_Desktop_Mobile?wid=1280',w:1280,h:720},{i:'syossyi-1'},{i:'syossyi-2'},{i:'syossyi-3'},{i:'syossyi-4'},{i:'syossyi-5'},{i:'syossyi-6'},{i:'syossyi-7'},{i:'syossyi-8'}]},
@@ -939,31 +1009,32 @@ const CASES=[
  {z:2,t:'Weleda',k:'Animated holiday film',sub:'A winter story in watercolour',task:'A Christmas film for Weleda, made at FLAYR.',did:'Animated the film from the existing watercolour illustrations of the Weleda packaging: a snowy alpine journey, a quiet Skin Food moment by the window and a festive finale under the tree.',sk:['Animation','Motion design','Post-production'],media:[{v:'weleda'}]}
 ];
 const TL=[
- {y:'2022 — now',h:'Art Director, Munich & Zürich',p:'Key visuals, big ideas for pitches, moodboards and storyboards at FLAYR and Südlicht for Henkel (Syoss, Persil), Oral-B, UBS, Schleich, Ravensburger, MILES and fischer. Production and post-production with AI, using the newest tools: Midjourney, Higgsfield, Nano Banana, Seedance and Kling AI. Designed and built the agencies’ own websites.'},
+ {y:'2022 — now',h:'Art Director, Munich & Zürich',p:'Key visuals, big ideas for pitches, moodboards and storyboards at FLAYR and Südlicht for Henkel (Syoss, Persil), Oral-B, UBS, Schleich, Ravensburger, MILES and fischer. AI production and post-production. Designed and built the agencies’ own websites.'},
  {y:'2019 — 2022',h:'New country, new craft',p:'Moved to Germany and took German to C1 (certified 2021). Studied Media Design at Wildner Akademie, created branding concepts and launched my first website.'},
  {y:'2012 — 2019',h:'Brand Management, FMCG',p:'From trainee to Brand Manager at Henkel, Johnson & Johnson and British American Tobacco. Turned around the Gliss Kur brand support strategy, brought Henkel its first Silver Effie with Syoss, doubled Listerine’s NTS across Central Asia. On the side: oil painting, selling and exhibiting my work.'},
  {y:'2006 — 2012',h:'Economics & Marketing',p:'Economics at KNEU, Kyiv, and a marketing internship at Rixos Hotels. Master’s in Marketing at IAE Nice, France, with hotel and event work and Jeanneau shop windows. A multicultural start.'},
- {y:'Before',h:'Discipline, with stage',p:'English-focused school and competitive dance: gold and silver medals at IDO and Ukrainian Dance Council competitions. The stage gave me stress resistance and confidence.'}
+ {y:'Before',h:'Discipline, with stage',p:'English-focused school and competitive dance: gold and silver medals at IDO and Ukrainian Dance Council competitions.'}
 ];
 
 const CERT='https://drive.google.com/drive/folders/1Db1CASLtJlnTcGDJEVrx2qYoHl2mDGQt',G='https://drive.google.com/file/d/';
 const EDU=[
  {z:'Marketing',items:[
   {k:'Degree',h:'Economics & European Integration',p:'KNEU, Kyiv · 2006–2011'},
-  {k:'Degree',h:'Master’s in Marketing',p:'IAE Nice, Université Sophia Antipolis, France · 2011–2012'},
+  {k:'Degree',h:'Master’s in Marketing',p:'IAE Nice, Université Sophia Antipolis, France · 2011–2012 · issued to my maiden name, Rachynska',c:'site/docs/certs/master-iae-nice.pdf'},
   {k:'Course',h:'Google Analytics (GA4)',p:'Google certification · 2025',c:G+'1iEX4kbAa5gchY9T85AdGgErLAmxa2BOf/view'},
   {k:'Course',h:'Google Ads Search',p:'Google certification · 2025',c:G+'1itsiT2Ipy8TMIH89uozVfWt08VnycX69/view'},
   {k:'Course',h:'Amazon Ads: Sponsored Ads',p:'Amazon Ads Academy · 2025',c:G+'18O2bOUBKcNi0KkjcA9PZPElSzAUqvaAI/view'},
   {k:'Workshop',h:'Brand workshop',p:'Lactalis, Paris · 2012'},
   {k:'Workshop',h:'Brand workshop',p:'Henkel, Düsseldorf · 2017'}]},
  {z:'Web',items:[
-  {k:'Course',h:'Front-end and React',p:'ReDI School, Munich · 2025'},
-  {k:'Course',h:'HTML, CSS, JavaScript',p:'ReDI School, Munich · 2024'},
+  {k:'Course',h:'Front-end and React',p:'ReDI School, Munich · 2024 · with honours',c:'site/docs/certs/redi-web-development-advanced-react.pdf'},
+  {k:'Course',h:'HTML, CSS, JavaScript',p:'ReDI School, Munich · 2024',c:'site/docs/certs/redi-web-development-fundamentals.pdf'},
+  {k:'Course',h:'Professional Web Design',p:'Wildner Akademie · 2021–2022 · 94%, very good',c:'site/docs/certs/wildner-professional-webdesign.pdf'},
   {k:'Course',h:'JavaScript',p:'Codecademy, online · winter 2024–2025'},
   {k:'Workshop',h:'AI Web Designer',p:'Ponomar Academy · August 2026',c:G+'1FPEDIgOUiDXKoy_1Xzw7niUQ4uOG2i3p/view'}]},
  {z:'Art & Creative Direction',items:[
-  {k:'Course',h:'Media Design',p:'Wildner Akademie · 2019–2022'},
-  {k:'Course',h:'High-level design',p:'Ponomar Academy · 2026: typography, contrast, rhythm'}]}
+  {k:'Course',h:'Media Design',p:'Wildner Akademie · 2019–2022',c:CERT},
+  {k:'Course',h:'High-level design',p:'Ponomar Academy · ongoing: typography, contrast, rhythm'}]}
 ];
 const DIM={'gliss-kur':[960,540],'syoss':[1280,720],'weleda':[1280,720],'torino':[1280,720]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1049,8 +1120,9 @@ const toggleCase=c=>{
 document.querySelectorAll('.case .sum').forEach(b=>b.addEventListener('click',()=>toggleCase(b.closest('.case'))));
 /* Work always shows its title, tabs and list together; only an open project scrolls them up */
 const toWork=()=>go(mk('work'));
+{const c=document.querySelector('#work .group:not([hidden]) .case');if(c){c.classList.add('open');c.querySelector('.sum').setAttribute('aria-expanded','true');c.querySelector('.panel').classList.add('done')}}
 const MKN={education:'edu',feedback:'fb'};
-document.querySelectorAll('a[href="#top"],a[href="#work"],a[href="#about"],a[href="#contact"],a[href="#education"],a[href="#feedback"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=a.getAttribute('href').slice(1);go(mk(MKN[n]||n))}));
+document.querySelectorAll('a[href="#top"],a[href="#work"],a[href="#about"],a[href="#skills"],a[href="#contact"],a[href="#education"],a[href="#feedback"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=a.getAttribute('href').slice(1);go(mk(MKN[n]||n))}));
 
 /* sections slide over each other: each sticks once its end is reached */
 const stacks=[...document.querySelectorAll('.stack')];
@@ -1059,7 +1131,7 @@ const fitStacks=()=>stacks.forEach((el,i)=>{el.style.zIndex=i+1;el.style.top='0p
 /* an open project is exactly one screen tall below the nav, tab bar and its own title row */
 const fitPanels=()=>{const row=document.querySelector('.case .sum');const h=innerHeight-56-zbarH()-(row?row.offsetHeight:70)-2;document.documentElement.style.setProperty('--ph',Math.max(380,h)+'px')};
 /* below the tab bar, Work fills the rest of the screen, so Education never peeks in */
-const fitGroups=()=>{document.getElementById('groups').style.minHeight=(innerHeight-56-zbarH())+'px'};
+const fitGroups=()=>{document.getElementById('groups').style.minHeight=''};
 const stackRO=new ResizeObserver(()=>{fitStacks()});stacks.forEach(el=>stackRO.observe(el));
 addEventListener('resize',()=>{fitStacks();fitPanels();fitGroups();sizeToys()});
 fitPanels();fitGroups();
@@ -1235,9 +1307,10 @@ const sizeToys=()=>{
   const hA=S*tA.m.h/(tA.m.feet-tA.m.top),wA=hA*tA.m.w/tA.m.h,bw=S*.46,cxA=side?al.width-bw/2:bw/2+4;
   tA.el.style.height=hA+'px';tA.el.style.top=(al.height-hA*tA.m.feet/tA.m.h)+'px';tA.el.style.left=(cxA-wA*tA.m.cx/tA.m.w)+'px';
   /* Education: the same size, standing on the All certificates button */
-  const ew=document.querySelector('.ewrap'),gap=10,hE=S*tE.m.h/(tE.m.feet-tE.m.top),wE=hE*tE.m.w/tE.m.h,bc=b.left+b.width/2;
-  tE.el.style.height=hE+'px';tE.el.style.marginLeft='';tE.el.style.left=(bc-sec.left-wE*tE.m.cx/tE.m.w)+'px';tE.el.style.top=(b.top-sec.top-gap-hE*tE.m.feet/tE.m.h)+'px';
-  ew.style.setProperty('--toyw',Math.round(b.width/2+wE*.3)+'px')}
+  const ew=document.querySelector('.ewrap'),gap=10,SE=Math.max(S,Math.min(innerHeight*.78,700,b.top-sec.top-110)),hE=SE*tE.m.h/(tE.m.feet-tE.m.top),wE=hE*tE.m.w/tE.m.h,bc=b.left+b.width/2;
+  const secR=sec.right-parseFloat(getComputedStyle(document.getElementById('education')).paddingRight),cxE=Math.min(secR-b.width/2,secR-.25*SE),cb=document.getElementById('certAll');cb.style.marginRight=Math.max(0,secR-(cxE+b.width/2))+'px';
+  tE.el.style.height=hE+'px';tE.el.style.marginLeft='';tE.el.style.left=(cxE-sec.left-wE*tE.m.cx/tE.m.w)+'px';tE.el.style.top=(b.top-sec.top-gap-hE*tE.m.feet/tE.m.h)+'px';
+  ew.style.setProperty('--toyw',Math.round(secR-cxE+wE*.3)+'px')}
  else{intro.style.maxWidth='';tA.el.style.height=Math.min(px(tA),innerHeight*.5)+'px';tA.el.style.top=tA.el.style.left='';
   tE.el.style.height=Math.min(px(tE),innerHeight-56-160)+'px';tE.el.style.left=tE.el.style.top=tE.el.style.marginLeft=''}
  tC.el.style.height=Math.min(px(tC),wide?innerHeight-56-120:innerHeight*.45)+'px';
@@ -1271,7 +1344,7 @@ const choreo=()=>{
     The shown progress chases the scroll, so even a fast wheel flick plays a visible flight. */
  if(innerWidth<=900){box.style.visibility='visible';tA.el.style.opacity='';flyOff();fq=0;return}
  const H=innerHeight,aT=top(aboutMk),target=cl((H*1.0-aT)/(H*.45));if(aT<H*2.5)jLoad();
- const B=seatT(tA),FL=B.y-aT+2,held=B.y>FL;if(held)B.y=FL;
+ const B=seatT(tA),FL=Math.min(H*.92,B.y-aT+2),held=B.y>FL;if(held)B.y=FL;
  const now=performance.now(),dt=Math.min(.05,(now-(fqT||now))/1000);fqT=now;
  const d=target-fq,step=dt*1.6;fq=Math.abs(d)<=step?target:fq+Math.sign(d)*step;
  const p=fq;rec=p>=1?Math.min(1,rec+dt/.55):0;
