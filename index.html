@@ -402,6 +402,8 @@ html.cc .stage:hover .dragb{opacity:0}
         <li>Consumer insights, market research and analytics</li>
         <li>Budgets, P&amp;L and KPI tracking</li>
         <li>Leading teams, agencies and cross-functional projects</li>
+        <li>Digital, media and airtime planning</li>
+        <li>Trade marketing, hand in hand with sales teams</li>
       </ul>
       <p class="sktl">Tools</p>
       <p class="sktags"><span>Excel</span><span>PowerPoint</span><span>Market research</span><span>Sales &amp; media analytics</span></p>
@@ -411,7 +413,7 @@ html.cc .stage:hover .dragb{opacity:0}
       <ul>
         <li>Design and build in one hand, from layout to launch</li>
         <li>WordPress sites for agencies and clients</li>
-        <li>Coded sites built with Claude Code from references</li>
+        <li>Complete websites with Claude, from moodboard to live deployment</li>
         <li>Deployment and versioning</li>
       </ul>
       <p class="sktl">Tools</p>
@@ -431,7 +433,9 @@ html.cc .stage:hover .dragb{opacity:0}
       <h3>Creative thinking</h3>
       <ul>
         <li>Finding the insight behind the brief</li>
-        <li>Wide, open thinking, from idea to copy</li>
+        <li>Creative techniques for wide, open thinking</li>
+        <li>Category mapping research</li>
+        <li>Copywriting, sharpened with AI</li>
         <li>Confident in front of a room, from stage to pitch</li>
         <li>Five languages, at home in multicultural teams</li>
       </ul>
@@ -454,6 +458,9 @@ html.cc .stage:hover .dragb{opacity:0}
 @media(max-width:1100px){.skc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.skc{grid-template-columns:1fr}}
 </style>
+<i class="mk" data-for="trail"></i><section class="trail stack" id="trail" aria-label="A trail of work">
+  <div class="trin"><p class="eyebrow">Move your mouse</p><p class="disp trh">Strategic mind<span class="ld">.</span><br>Hands-on approach<span class="ld">.</span></p></div>
+</section>
 
 <i class="mk" data-for="work"></i><section class="workS stack flow" id="work">
   <p class="eyebrow">Work</p>
@@ -490,9 +497,6 @@ html.cc .stage:hover .dragb{opacity:0}
 @media(max-width:700px){.mood{min-height:auto;padding-bottom:var(--s6)}.mtxt{margin:var(--s6) auto var(--s4)}.mstrip{flex-wrap:wrap;gap:6px;row-gap:10px}.mf{flex:0 0 calc(var(--w)*24% - 6px)}}
 @media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
 </style>
-<i class="mk" data-for="trail"></i><section class="trail stack" id="trail" aria-label="A trail of work">
-  <div class="trin"><p class="eyebrow">Move your mouse</p><p class="disp trh">Strategic mind<span class="ld">.</span><br>Hands-on approach<span class="ld">.</span></p></div>
-</section>
 <i class="mk" data-for="mood"></i><section class="mood stack" id="mood" aria-label="Behind every project">
   <div class="stmt" id="stmt">
     <p class="eyebrow">Behind every project</p>
@@ -1239,10 +1243,13 @@ const heroVisible=()=>hero.getBoundingClientRect().bottom>0;
 /* the hero turns in exact steps: Marketing, Web, Art Direction & Production, Creative Direction; the next step leaves for About.
    one gesture = one step, however long a trackpad keeps sending its inertia */
 const STEP=[0,1.15/3,2.15/3];let gLast=0,gOwn=false,gDone=false,busyTo=0,tgt=0,hold3=false;
+let gAt=0,gMin=0,gPrev=0;
 addEventListener('wheel',e=>{
  if(e.ctrlKey||drag||innerWidth<=900||reduce)return;
  const dir=Math.sign(e.deltaY);if(!dir)return;
- const sp=span(),y=scrollY,aT=mk('about'),now=performance.now(),fresh=now-gLast>240;gLast=now;
+ const sp=span(),y=scrollY,aT=mk('about'),now=performance.now(),ad=Math.abs(e.deltaY),
+  /* a new gesture: a pause, or a trackpad swipe that speeds up again while the last one is still coasting */
+  fresh=now-gLast>240||(now-gAt>380&&ad>gMin*2.5+8&&ad>gPrev);gLast=now;gPrev=ad;gMin=Math.min(gMin,ad);if(fresh){gAt=now;gMin=ad}
  /* a gesture belongs to the hero if it starts there (or at the top of About going up) */
  if(fresh){gOwn=y<aT-2||(Math.abs(y-aT)<=4&&dir<0);gDone=false}
  if(!gOwn){
