@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alona Kalko · Brand strategist & Art Director</title>
-<meta name="description" content="Brand strategist with an art director’s eye and the hands to build it. Brand management, art direction & AI, web, concepts and ideas. Munich.">
+<meta name="description" content="Brand strategist with an art director’s eye and a hands-on attitude. Brand management, art direction & AI, web, concepts and ideas. Munich.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="site/fav/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="site/fav/icon-192.png">
@@ -66,45 +66,11 @@ video.toy{display:block;height:300px;width:auto;cursor:pointer;mix-blend-mode:mu
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>
-/* a simple password screen: keeps the portfolio out of casual view, not real security */
-(()=>{let ok=false;try{ok=localStorage.getItem('ak-pass')==='1'}catch(e){}
- if(ok)return;document.documentElement.classList.add('locked');
- const stop=e=>{if(!document.documentElement.classList.contains('locked'))return;if(e.type==='keydown'&&e.target.closest&&e.target.closest('#gate'))return;e.stopImmediatePropagation();if(e.type!=='keydown')e.preventDefault()};
- ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,stop,{capture:true,passive:false}));
- window.__akStop=stop})();
-</script>
 <style>
-html.locked,html.locked body{overflow:hidden}
-#gate{display:none}
-html.locked #gate{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:var(--bg,#f0eeeb);color:var(--ink,#0d0d0d);padding:24px}
-#gate form{width:min(420px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-#gate .gb{width:72px;height:72px;border-radius:50%;background:#0d0d0d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.04em}
-#gate h1{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;font-size:clamp(34px,6vw,56px)}
-#gate p{margin:0;font-size:16px;line-height:1.5;color:#5c5c5c}
-#gate .row{display:flex;width:100%;border:2px solid #0d0d0d}
-#gate input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:18px;padding:14px 16px;outline:none;color:inherit}
-#gate button{border:0;background:#0d0d0d;color:#f0eeeb;font:inherit;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:15px;padding:0 22px;cursor:pointer}
-#gate .err{color:#0d0d0d;font-weight:700;min-height:1.5em}
 .ow{display:none!important}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><form id="gateF" autocomplete="off">
-  <div class="gb" aria-hidden="true">AK</div>
-  <h1 id="gateT">Alona Kalko</h1>
-  <p>This portfolio is shared by invitation. Please enter the password.</p>
-  <label class="row"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</span><input id="gateP" type="password" autocomplete="current-password" autofocus><button type="submit">Open</button></label>
-  <p class="err" id="gateE" aria-live="polite"></p>
-</form></div>
-<script>
-(()=>{const f=document.getElementById('gateF');if(!f)return;
- const h=t=>{let x=5381;for(const c of t)x=((x<<5)+x+c.charCodeAt(0))>>>0;return x};
- f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gateP').value.trim().toLowerCase();
-  if(h(v)===3787133583){try{localStorage.setItem('ak-pass','1')}catch(err){}document.documentElement.classList.remove('locked');scrollTo(0,0)}
-  else{document.getElementById('gateE').textContent='That’s not it. Try again.';document.getElementById('gateP').select()}});
-})();
-</script>
 
 <style>
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
@@ -204,7 +170,7 @@ html.locked #gate{display:grid;position:fixed;inset:0;z-index:9999;place-items:c
     <a class="hc c4" href="#work" data-z="0" aria-label="Syoss: see the work"><img src="site/hero/syoss-20.jpg" alt="" draggable="false"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></a>
     <span class="dragb" aria-hidden="true"><b>Drag</b><i>+</i></span>
     <i class="spk s1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg></i>
-    <p class="pos">Brand strategist with an art director’s eye and and a hands-on attitude.</p>
+    <p class="pos">Brand strategist with an art director’s eye and a hands-on attitude.</p>
     <p class="hint">Scroll or drag to turn me.<span class="steps" aria-hidden="true"><i></i><i></i><i></i></span></p>
     <p class="chip"><span id="chipTxt">Brand management and strategy</span><a class="btn main" id="chipLink" href="#contact">I want her in my team</a></p>
   </div>
@@ -464,10 +430,6 @@ html.cc .stage:hover .dragb{opacity:0}
 @media(max-width:1100px){.skc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.skc{grid-template-columns:1fr}}
 </style>
-<i class="mk" data-for="trail"></i><section class="trail stack" id="trail" aria-label="A trail of work">
-  <div class="trin"><p class="eyebrow">Move your mouse</p><p class="disp trh">Strategic mind<span class="ld">.</span><br>Hands-on approach<span class="ld">.</span></p></div>
-</section>
-
 <i class="mk" data-for="work"></i><section class="workS stack flow" id="work">
   <p class="eyebrow">Work</p>
   <h2 class="disp">Selected work <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.2 12.5 27.5 18.8 40 20 27.5 21.2 21.2 27.5 20 40 18.8 27.5 12.5 21.2 0 20 12.5 18.8 18.8 12.5 20 0Z"/></svg></h2>
@@ -1012,8 +974,8 @@ const CASES=[
  {z:3,t:'Fischer',k:'Key campaign idea',sub:'The screw gets the starring role',role:'Art Director at FLAYR',task:'A key campaign idea for fischer fixings.',prob:'Fixings are a low-interest category: nobody thinks about the dowel or the screw until something falls off the wall.',ins:'Everything people care about, from a family home to a basketball hoop or a climbing wall, starts with something being fixed well.',did:'Two routes: “Am Anfang war die Schraube. Was wir befestigen, wächst weiter.”, showing what grows from a good fixing, and “Kein Dübel ohne Schraube. Kein Halt ohne beide.”: people buy fischer dowels but never the screws, so over-the-top heroes risk their lives to keep dowel and screw together.',sk:['Creative concept','Copywriting','AI key visuals'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'fischer-3'},{i:'fischer-4'},{i:'fischer-1'},{i:'fischer-2'}]},
  {z:3,t:'Blutspende SRK Schweiz',k:'Key campaign idea',sub:'Giving the evening a point',role:'Art Director at FLAYR',task:'A key campaign idea to win new, younger blood donors for Blutspende SRK Schweiz.',prob:'Young people know donating matters, but it never feels urgent. Their free time goes to screens and the sofa.',ins:'The hours we spend zapping, swiping and scrolling are hours we could spend doing something that truly matters.',did:'Two routes: “Statt zappen, swipen, scrollen: Spenden Sie Blut. Retten Sie Leben.”, with bold posters built from the screens we can’t put down, and “Jetzt endlich mal… was Sinnvolles tun?”, with warm illustrations of lazy evenings on the sofa.',sk:['Creative concept','Copywriting','Key visuals','Illustration'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{i:'blutspende-1'},{i:'blutspende-4'},{i:'blutspende-2'},{i:'blutspende-3'},{i:'blutspende-5'}]},
  {z:3,t:'Torino Mandel',k:'Key campaign idea',sub:'So good, even the almond wants in',role:'Art Director at FLAYR',task:'A key campaign idea for Torino “So Nuts” almond chocolate.',ins:'The chocolate is so good that the almond itself wants to be in it.',did:'An almond character falls in love with the chocolate, bounces with excitement and jumps into the pack. Payoff: “So Nuts”.',sk:['Creative concept','Character','AI film'],res:'My idea was chosen as the big idea and went into the pitch deck sent to the client.',media:[{v:'torino'}]},
- {z:2,t:'Syoss',k:'Henkel · Campaign moodboards',sub:'The visual language of a new keratin range',role:'Art Director at FLAYR',task:'Moodboards for the launch of Syoss “You. Intensified.”, a new keratin range of care, colour and styling.',did:'Moodboards that set the tone: monumental dark spaces, flowing black fabric, a lone figure and glowing red keratin spheres.',sk:['Moodboards','Visual direction','AI imagery'],res:'My moodboards became part of the foundation of the campaign’s visual style.',link:{h:'https://www.syoss.de/you-intensified.html',l:'See the campaign ↗'},media:[{u:'https://dm.henkel-dam.com/is/content/henkel/Main_Header_Desktop_Mobile',p:'https://dm.henkel-dam.com/is/image/henkel/Main_Header_Desktop_Mobile?wid=1280',w:1280,h:720},{i:'syossyi-1'},{i:'syossyi-2'},{i:'syossyi-3'},{i:'syossyi-4'},{i:'syossyi-5'},{i:'syossyi-6'},{i:'syossyi-7'},{i:'syossyi-8'}]},
- {z:2,t:'Persil creatures',k:'Henkel · Character design',sub:'Giving the creatures a face',role:'Art Director at FLAYR',task:'Character design for the creatures in a Persil film.',did:'Developed the creatures from first concepts to a full set of looks and moods, and defined the character used in the film.',sk:['Character design','AI imagery','Moodboards'],res:'The creatures made it into the Persil film shared on Henkel’s channels.',link:{h:'https://www.linkedin.com/posts/henkel-sustainability-persil-ugcPost-7262029147139366914-601Y/',l:'Watch the film on LinkedIn ↗'},media:[{i:'creatures-1'},{i:'creatures-2'},{i:'creatures-3'},{i:'creatures-4'},{i:'creatures-5'}]},
+ {z:2,t:'Syoss',k:'Henkel · Campaign moodboards',sub:'The visual language of a new keratin range',role:'Art Director at Südlicht',task:'Moodboards for the launch of Syoss “You. Intensified.”, a new keratin range of care, colour and styling.',did:'Moodboards that set the tone: monumental dark spaces, flowing black fabric, a lone figure and glowing red keratin spheres.',sk:['Moodboards','Visual direction','AI imagery'],res:'My moodboards became part of the foundation of the campaign’s visual style.',link:{h:'https://www.syoss.de/you-intensified.html',l:'See the campaign ↗'},media:[{u:'https://dm.henkel-dam.com/is/content/henkel/Main_Header_Desktop_Mobile',p:'https://dm.henkel-dam.com/is/image/henkel/Main_Header_Desktop_Mobile?wid=1280',w:1280,h:720},{i:'syossyi-1'},{i:'syossyi-2'},{i:'syossyi-3'},{i:'syossyi-4'},{i:'syossyi-5'},{i:'syossyi-6'},{i:'syossyi-7'},{i:'syossyi-8'}]},
+ {z:2,t:'Persil creatures',k:'Henkel · Character design',sub:'Giving the creatures a face',role:'Art Director at Südlicht',task:'Character design for the creatures in a Persil film.',did:'Developed the creatures from first concepts to a full set of looks and moods, and defined the character used in the film.',sk:['Character design','AI imagery','Moodboards'],res:'The creatures made it into the Persil film shared on Henkel’s channels.',link:{h:'https://www.linkedin.com/posts/henkel-sustainability-persil-ugcPost-7262029147139366914-601Y/',l:'Watch the film on LinkedIn ↗'},media:[{i:'creatures-1'},{i:'creatures-2'},{i:'creatures-3'},{i:'creatures-4'},{i:'creatures-5'}]},
  {z:2,t:'Hair Innovation',k:'Henkel · Internal B2B brand',sub:'Corporate identity and brand book',role:'Art Director at FLAYR',task:'A corporate identity for Hair Innovation, an internal B2B brand at Henkel.',did:'Co-developed the corporate identity, the visual storytelling and the brand book.',sk:['Corporate identity','Visual storytelling','Brand book'],res:'The CI and brand book were adopted and became the base for all the brand’s internal and B2B communication.',media:[{i:'inno-hair-1'},{i:'inno-hair-2'},{i:'inno-hair-3'},{i:'inno-hair-4'},{i:'inno-hair-5'},{i:'inno-hair-6'}]},
  {z:2,t:'Schleich',k:'Social media concept and content',sub:'A calm voice in a loud category',role:'Art Director at FLAYR',task:'A social media concept for the Schleich brand, plus content for the licensed “Harry Potter” and “Die Schule der magischen Tiere” lines.',prob:'Toy brands shout at kids with action. The calm, warm space aimed at parents was empty.',did:'A cosy social world for moms: real, funny kids’ quotes with Schleich figures in everyday home scenes. For the licences, cinematic key visuals that put the figures into the worlds of “Harry Potter”, “Fantastic Beasts” and “Die Schule der magischen Tiere”.',sk:['Social concept','Content strategy','Key visuals','AI visuals'],res:'Posts got noticeably more likes, saves and comments than the brand’s usual content, and moms started sharing their own kids’ quotes.',media:[{i:'schleich-1'},{i:'schleich-2'},{i:'schleich-3'},{i:'schleich-4'},{i:'schleich-5'},{i:'schleich-6'},{i:'schleich-hp1'},{i:'schleich-hp3'},{i:'schleich-hp4'},{i:'schleich-hp2'},{i:'schleich-smt1'},{i:'schleich-smt2'}]},
  {z:2,t:'Weleda',k:'Animated holiday film',sub:'A winter story in watercolour',role:'Art Director at FLAYR',task:'A Christmas film for Weleda, made at FLAYR.',did:'Animated the film from the existing watercolour illustrations of the Weleda packaging: a snowy alpine journey, a quiet Skin Food moment by the window and a festive finale under the tree.',sk:['Animation','Motion design','Post-production'],media:[{v:'weleda'}]}
