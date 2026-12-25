@@ -146,7 +146,7 @@ video.toy{display:block;height:300px;width:auto;cursor:pointer;mix-blend-mode:mu
 </style>
 <i class="mk" data-for="top"></i><section class="hero stack" id="top" aria-label="Alona Kalko: marketing, web, art and creative direction">
   <div class="stage" id="stage">
-    <div class="hgrid" aria-hidden="true"><i class="hg-wall"></i><i class="hg-bend"></i><i class="hg-floor"></i></div><div class="world" id="world">
+    <svg class="hgrid" id="hgrid" aria-hidden="true"></svg><canvas class="hocc" id="hocc" aria-hidden="true"></canvas><div class="world" id="world">
       <div class="plane back" aria-hidden="true"></div>
       <div class="plane floor" aria-hidden="true"></div>
       <div class="orb o1" aria-hidden="true"><div class="spin"><i class="dot"></i></div></div>
@@ -233,6 +233,34 @@ html.cc .stage:hover .dragb{opacity:0}
  .act{left:var(--pad);top:auto;bottom:calc(var(--btn) + var(--s6));transform:none}
 }
 </style>
+<!-- ============ SHOWCASE: a fast strip of work, scrolled sideways, four words take turns ============ -->
+<i class="mk" data-for="show"></i><section class="show stack" id="show" aria-label="A strip of my work">
+ <div class="shpin">
+  <div class="shstrip"><div class="shtrack" id="shtrack"><img src="site/work/inno-hair-1.jpg" width="1800" height="1012" style="aspect-ratio:1800/1012" alt="" decoding="async" draggable="false"><img src="site/work/miles-2.jpg" width="1800" height="1012" style="aspect-ratio:1800/1012" alt="" decoding="async" draggable="false"><img src="site/work/blutspende-5.jpg" width="818" height="1158" style="aspect-ratio:818/1158" alt="" decoding="async" draggable="false"><img src="site/work/inno-hair-3.jpg" width="1456" height="816" style="aspect-ratio:1456/816" alt="" decoding="async" draggable="false"><img src="site/work/creatures-2.jpg" width="581" height="694" style="aspect-ratio:581/694" alt="" decoding="async" draggable="false"><img src="site/work/blutspende-2.jpg" width="818" height="1158" style="aspect-ratio:818/1158" alt="" decoding="async" draggable="false"><img src="site/work/schleich-4.jpg" width="1400" height="1400" style="aspect-ratio:1400/1400" alt="" decoding="async" draggable="false"><img src="site/work/inno-hair-6.jpg" width="1344" height="768" style="aspect-ratio:1344/768" alt="" decoding="async" draggable="false"><img src="site/work/inno-hair-5.jpg" width="1344" height="768" style="aspect-ratio:1344/768" alt="" decoding="async" draggable="false"><img src="site/work/listerine-1.jpg" width="220" height="294" style="aspect-ratio:220/294" alt="" decoding="async" draggable="false"><img src="site/work/torino.jpg" width="1280" height="720" style="aspect-ratio:1280/720" alt="" decoding="async" draggable="false"><img src="site/work/creatures-1.jpg" width="428" height="548" style="aspect-ratio:428/548" alt="" decoding="async" draggable="false"><img src="site/work/schleich-5.jpg" width="1400" height="1400" style="aspect-ratio:1400/1400" alt="" decoding="async" draggable="false"><img src="site/work/syoss-8.jpg" width="1280" height="720" style="aspect-ratio:1280/720" alt="" decoding="async" draggable="false"><img src="site/work/blutspende-3.jpg" width="818" height="1158" style="aspect-ratio:818/1158" alt="" decoding="async" draggable="false"><img src="site/work/weleda.jpg" width="1280" height="720" style="aspect-ratio:1280/720" alt="" decoding="async" draggable="false"><img src="site/work/inno-hair-2.jpg" width="1456" height="816" style="aspect-ratio:1456/816" alt="" decoding="async" draggable="false"><img src="site/work/schleich-1.jpg" width="1400" height="1400" style="aspect-ratio:1400/1400" alt="" decoding="async" draggable="false"><img src="site/work/schleich-2.jpg" width="1400" height="1400" style="aspect-ratio:1400/1400" alt="" decoding="async" draggable="false"><img src="site/work/syoss-26.jpg" width="1280" height="720" style="aspect-ratio:1280/720" alt="" decoding="async" draggable="false"><img src="site/work/miles-6.jpg" width="1400" height="788" style="aspect-ratio:1400/788" alt="" decoding="async" draggable="false"><img src="site/work/minimalism-2.jpg" width="1600" height="757" style="aspect-ratio:1600/757" alt="" decoding="async" draggable="false"><img src="site/work/schleich-6.jpg" width="1400" height="1400" style="aspect-ratio:1400/1400" alt="" decoding="async" draggable="false"></div></div>
+ </div>
+</section>
+<style>
+.show{position:relative;height:260svh}
+.shpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:var(--s4)}
+.shword{margin:0;padding:0 var(--pad);font-size:var(--f6);line-height:.9;text-align:center;overflow:hidden;height:1em}
+.shw{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.shw.out{transform:translateY(-60%);opacity:0} .shw.in{transform:translateY(60%);opacity:0;transition:none}
+.shstrip{height:70vh;overflow:visible}
+.shtrack{display:flex;gap:16px;height:100%;width:max-content;padding:0 var(--pad);will-change:transform}
+.shtrack img{height:100%;width:auto;max-width:none;flex:none;border-radius:12px;object-fit:cover;box-shadow:0 30px 50px -30px rgba(13,13,13,.35)}
+.shui{display:flex;align-items:center;gap:var(--s3);padding:0 var(--pad);font-size:var(--f1);font-weight:700;letter-spacing:.08em}
+.shbar{flex:1;height:2px;background:var(--hair);position:relative;overflow:hidden}
+.shbar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:900px){.show{height:200svh}.shstrip{height:34vh}}
+</style>
+<script>
+/* the strip runs sideways, fast, while the page scrolls down */
+(()=>{const sec=document.getElementById('show'),tr=document.getElementById('shtrack');if(!sec||!tr)return;let rq=0;
+ const f=()=>{rq=0;const r=sec.getBoundingClientRect(),run=r.height-innerHeight,p=run>0?Math.min(1,Math.max(0,-r.top/run)):0,dist=Math.max(0,tr.scrollWidth-innerWidth);
+  tr.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);addEventListener('load',f);f();
+})();
+</script>
 <!-- ============ ABOUT ============ -->
 <style>
 .about{height:100svh;display:flex;flex-direction:column;padding-block:calc(var(--nav) + var(--s6)) var(--s4)}
@@ -365,12 +393,9 @@ html.cc .stage:hover .dragb{opacity:0}
     <div class="skcol">
       <h3>Brand management</h3>
       <ul>
-        <li>Brand strategy and positioning</li>
-        <li>Consumer insights, market research and analytics</li>
-        <li>Budgets, P&amp;L and KPI tracking</li>
-        <li>Leading teams, agencies and cross-functional projects</li>
-        <li>Digital, media and airtime planning</li>
-        <li>Trade marketing, hand in hand with sales teams</li>
+        <li>Brand strategy, positioning and consumer insights</li>
+        <li>Budgets, P&amp;L, KPIs and media planning</li>
+        <li>Leading agencies, sales and cross-functional teams</li>
       </ul>
       <p class="sktl">Tools</p>
       <p class="sktags"><span>Excel</span><span>PowerPoint</span><span>Market research</span><span>Sales &amp; media analytics</span></p>
@@ -380,8 +405,7 @@ html.cc .stage:hover .dragb{opacity:0}
       <ul>
         <li>Design and build in one hand, from layout to launch</li>
         <li>WordPress sites for agencies and clients</li>
-        <li>Complete websites with Claude</li>
-        <li>Deployment and versioning</li>
+        <li>Complete websites with Claude, deployed and versioned</li>
       </ul>
       <p class="sktl">Tools</p>
       <p class="sktags"><span>Figma</span><span>WordPress</span><span>HTML &amp; CSS</span><span>JavaScript</span><span>Claude Code</span><span>GitHub</span><span>Vercel</span></p>
@@ -389,11 +413,9 @@ html.cc .stage:hover .dragb{opacity:0}
     <div class="skcol">
       <h3>AI &amp; art direction</h3>
       <ul>
-        <li>Key visuals and big ideas for pitches</li>
-        <li>Moodboards and storyboards</li>
-        <li>AI production and post-production</li>
+        <li>Key visuals, moodboards and storyboards for pitches</li>
+        <li>AI production, post-production and demo parts</li>
         <li>AI photo shoots, characters and worlds</li>
-        <li>AI demo parts: scientific processes explained beautifully</li>
       </ul>
       <p class="sktl">Tools</p>
       <p class="sktags"><span>Midjourney</span><span>Higgsfield</span><span>Nano Banana</span><span>Seedance</span><span>Kling AI</span><span>ChatGPT</span><span>Photoshop</span><span>Premiere &amp; CapCut, basic</span></p>
@@ -402,10 +424,8 @@ html.cc .stage:hover .dragb{opacity:0}
       <h3>Creative thinking</h3>
       <ul>
         <li>Finding the insight behind the brief</li>
-        <li>Creative techniques for wide, open thinking</li>
-        <li>Category mapping research</li>
-        <li>Copywriting, sharpened with AI</li>
-        <li>Confident in front of a room, from stage to pitch</li>
+        <li>Creative techniques and category mapping</li>
+        <li>Copywriting and confident pitching</li>
       </ul>
       <p class="sktl">Languages</p>
       <p class="sktags"><span>Ukrainian</span><span>English C1</span><span>German C1</span><span>French B2</span><span>Spanish B1</span></p>
@@ -1213,8 +1233,15 @@ stg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px;px=
 const up=()=>{drag=false};stg.addEventListener('pointerup',up);stg.addEventListener('pointercancel',up);
 const okIm=im=>im&&im.complete&&im.naturalWidth;
 const near=i=>{for(let d=0;d<N;d++){for(const j of [i-d,i+d]){const im=frames[j];if(okIm(im))return[im,j]}}return[null,-1]};
+const occ=document.getElementById('hocc'),occx=occ&&occ.getContext('2d'),occS=new Image();let occK=-1,occD=-2;
+ occS.onload=()=>{occD=-2;occDraw()};occS.src='site/figure2/occ.png';
+ const occDraw=()=>{if(!occ||!occS.complete||!occS.naturalWidth||occK<0||occD===occK)return;if(occ.width!==310){occ.width=310;occ.height=360}
+  occx.clearRect(0,0,310,360);occx.drawImage(occS,(occK%10)*155,Math.floor(occK/10)*180,155,180,0,0,310,360);occD=occK};
+ (function occLoop(){if(occ){const st=occ.parentNode.getBoundingClientRect();if(st.bottom>0&&st.top<innerHeight){const r=cv.getBoundingClientRect(),cs=getComputedStyle(box);
+   occ.style.cssText=`left:${(r.left-st.left).toFixed(1)}px;top:${(r.top-st.top).toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;opacity:${cs.visibility==='hidden'?0:cs.opacity}`}}
+  requestAnimationFrame(occLoop)})();
 const draw=a=>{const[im,k]=near(Math.max(0,Math.min(N-1,Math.round(a/ARC*(N-1)))));if(!im||k===drawn)return;
- ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);drawn=k};
+ ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);drawn=k;occK=k;occDraw()};
 const heroVisible=()=>hero.getBoundingClientRect().bottom>0;
 /* no wheel handler: the page always scrolls; her turn follows the scroll position in both directions */
 
@@ -1306,7 +1333,7 @@ const choreo=()=>{
  const p=fq;rec=p>=1?Math.min(1,rec+dt/.2):0;
  if(p<=0){box.style.visibility='visible';tA.el.style.opacity='';flyOff();return}
  if(p>=1&&!held&&rec>=1){box.style.visibility='hidden';tA.el.style.opacity='';flyOff();return}
- if(fly(seatH(),B,Math.min(p,1),10,42,H*.16,p>=1?(rec>=1?-2:50+Math.round(rec*(JN-1-50))):-1)){box.style.visibility='hidden';tA.el.style.opacity='0'}
+ const A0=seatH(),A=A0.y>0?A0:{x:B.x+innerWidth*.25,y:-B.h*.15,h:B.h};if(fly(A,B,Math.min(p,1),10,42,H*.16,p>=1?(rec>=1?-2:50+Math.round(rec*(JN-1-50))):-1)){box.style.visibility='hidden';tA.el.style.opacity='0'}
  else{box.style.visibility=p<.5?'visible':'hidden';tA.el.style.opacity=p<.5?'0':''}
 };
 addEventListener('load',()=>{sizeToys();setTimeout(jLoad,300)});
@@ -1445,17 +1472,14 @@ addEventListener('load',()=>setTimeout(open,350));addEventListener('hashchange',
 .gdeco{translate:calc(var(--mx,0)*28px) calc(var(--gp,0)*-36px + var(--my,0)*22px)}
 .mood .spark.s2,.brk .spark.s3,#work h2 .spark{translate:calc(var(--mx,0)*20px) calc(var(--my,0)*16px)}
 @media(prefers-reduced-motion:reduce){.hero .hc,.hstar,.hdeco.bu,.hero .spk.s1,.hero .dragb,.hero .orbs,.mood .spark.s2,.brk .spark.s3,#work h2 .spark{translate:none!important}}
+/* hero: the silhouette that hides the grid behind the figure */
+.hocc{position:absolute;z-index:0;pointer-events:none}
+/* hero: no drawn orbits around the figure */
+.stage .orbs{display:none!important}
 /* hero room: the flat column lines give way to a grid in perspective */
 .stage{background:var(--bg)!important}
-.hgrid{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 15% 42% at 60% 50%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 15% 42% at 60% 50%,transparent 55%,#000 100%);perspective:820px;perspective-origin:calc(50% + var(--mx,0)*-8%) calc(60% + var(--my,0)*-6%);
- --gl:rgba(13,13,13,.17);--gs:92px}
-.hgrid i{position:absolute;display:block;background-image:linear-gradient(to right,var(--gl) 1.5px,transparent 1.5px),linear-gradient(to bottom,var(--gl) 1.5px,transparent 1.5px);background-size:var(--gs) var(--gs)}
-.hg-wall{left:-30%;right:-30%;top:-20%;height:72%;background-position:50% 100%;transform:translateZ(-260px);transform-origin:50% 100%;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
-.hg-bend{left:-30%;right:-30%;top:calc(52% - 1px);height:90px;background-position:50% 0;transform-origin:50% 0;transform:translateZ(-260px) rotateX(45deg)}
-.hg-floor{left:-90%;right:-90%;top:58%;height:160%;background-position:50% 0;transform-origin:50% 0;transform:translateZ(-200px) rotateX(80deg);
- -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 75%);mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 75%)}
-@media(max-width:900px){.hgrid{--gs:64px}}
+.hgrid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.hgrid path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
 /* one drafting grid runs under the whole site, fixed to the screen, so the sections slide over the same lines */
 .stack,.contact footer{background-image:linear-gradient(to right,rgba(13,13,13,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,13,13,.09) 1px,transparent 1px)!important;background-size:92px 92px!important;background-attachment:fixed!important;background-position:calc(50% - 46px) 0!important}
 @media(max-width:900px){.stack,.contact footer{background-size:64px 64px!important;background-attachment:scroll!important}}
@@ -1479,12 +1503,12 @@ addEventListener('load',()=>setTimeout(open,350));addEventListener('hashchange',
 @media(prefers-reduced-motion:reduce){.gdeco{animation:none;translate:none}}
 /* What I bring: the rows line up across the four columns, so the hairlines run at the same heights */
 @media(min-width:1101px){
-.skc{grid-template-rows:auto repeat(6,auto) auto auto;row-gap:0!important;column-gap:var(--gap)}
+.skc{grid-template-rows:auto repeat(3,auto) auto auto;row-gap:0!important;column-gap:var(--gap)}
 .skcol{display:grid;grid-row:1/-1;grid-template-rows:subgrid;align-content:start}
 .skcol ul{display:contents}
 .skcol li{align-self:stretch;display:flex;align-items:flex-start}
-.skcol .sktl{grid-row:8;margin-top:var(--s4)}
-.skcol .sktags{grid-row:9;align-self:start}
+.skcol .sktl{grid-row:5;margin-top:var(--s4)}
+.skcol .sktags{grid-row:6;align-self:start}
 }
 /* the header floats: hidden while you read, it slides in when the cursor comes to the top of the screen */
 .nav{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease,background .3s ease,box-shadow .3s ease}
@@ -1519,15 +1543,35 @@ if(typeof dotText==='function')dotText(document.getElementById('contact'),docume
 (()=>{const G=[...document.querySelectorAll('.gdeco')];if(!G.length)return;let rq=0;
  const f=()=>{rq=0;const H=innerHeight;G.forEach(g=>{const r=g.parentNode.getBoundingClientRect(),c=(r.top+Math.min(r.height,H)/2-H/2)/H;g.style.setProperty('--gp',Math.max(-1,Math.min(1,-c)).toFixed(3))})};
  addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()})();
+/* hero room: one continuous grid drawn in true perspective: the wall's columns run on into the floor and meet far away */
+(()=>{const sv=document.getElementById('hgrid');if(!sv)return;const ns='http://www.w3.org/2000/svg';
+ /* the lines are darkest on the wall and fade to the site grid's tone by the bottom edge, so the next block picks them up without a jump */
+ sv.innerHTML='<defs><linearGradient id="hgfade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0d" stop-opacity=".17"/><stop offset="1" stop-color="#0d0d0d" stop-opacity=".09"/></linearGradient></defs>';
+ const gr=sv.querySelector('#hgfade');const pa=document.createElementNS(ns,'path');pa.setAttribute('stroke','url(#hgfade)');sv.appendChild(pa);
+ let W=0,H=0,last='';
+ const draw=()=>{const r=sv.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const mx=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mx'))||0,my=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--my'))||0;
+  const g=innerWidth>900?92:64,ox=((W/2)%g+g)%g,hY=Math.round(H*.63/g)*g,eY=2*hY-H,vx=ox+Math.round((W*.6-ox)/g)*g,D=8;let d='';
+  /* everything sits on the site-wide grid: wall columns and rows are its lines; the floor fans out exactly twice as wide
+     from the wall to the bottom edge, so at the bottom its lines land on the grid's columns and run on into the next block */
+  for(let x=ox-g;x<=W+g;x+=g)d+=`M${x.toFixed(1)} 0V${hY}`;
+  for(let y=hY;y>=-1;y-=g)d+=`M0 ${y}H${W}`;
+  const lo=Math.floor((vx-W)/(g/2))-2,hi=Math.ceil((2*W-vx)/(g/2))+2;
+  for(let i=lo;i<=hi;i++){const x=vx+i*g/2-0,xb=vx+2*(x-vx);if(Math.max(x,xb)<-g||Math.min(x,xb)>W+g)continue;d+=`M${x.toFixed(1)} ${hY}L${xb.toFixed(1)} ${H}`}
+  for(let k=1;k<D;k++){const y=eY+(hY-eY)*D/(D-k);if(y>H)break;d+=`M0 ${y.toFixed(1)}H${W}`}
+  gr.setAttribute('y1',(hY*.55).toFixed(0));gr.setAttribute('y2',H.toFixed(0));if(d!==last){pa.setAttribute('d',d);last=d}};
+ let rq=0;const ask=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;draw()})};
+ addEventListener('resize',ask);addEventListener('pointermove',ask,{passive:true});draw();setTimeout(draw,300)})();
 /* cursor position for the drift above, eased so everything glides */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const st=document.documentElement.style;let tx=0,ty=0,x=0,y=0,raf=0;
  const loop=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;st.setProperty('--mx',x.toFixed(4));st.setProperty('--my',y.toFixed(4));raf=Math.abs(tx-x)+Math.abs(ty-y)>.0005?requestAnimationFrame(loop):0};
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(loop)},{passive:true})})();
-/* floating header: shown at the very top of the page, otherwise only while the cursor is near the top edge (or a nav link has focus) */
+/* floating header: always shown, transparent, over the whole hero; otherwise only while the cursor is near the top edge (or a nav link has focus) */
 (()=>{const nav=document.querySelector('.nav');if(!nav||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const root=document.documentElement;let near=false,rq=0;
- const upd=()=>{rq=0;const top=scrollY<40,show=top||near||nav.matches(':focus-within');root.classList.toggle('navhide',!show);nav.classList.toggle('float',show&&!top)};
+ const hero=document.querySelector('.hero');
+ const upd=()=>{rq=0;const top=hero?hero.getBoundingClientRect().bottom>nav.offsetHeight:scrollY<40,show=top||near||nav.matches(':focus-within');root.classList.toggle('navhide',!show);nav.classList.toggle('float',show&&!top)};
  const ask=()=>{if(!rq)rq=requestAnimationFrame(upd)};
  addEventListener('pointermove',e=>{const n=e.clientY<(near?nav.offsetHeight+24:72);if(n!==near){near=n;ask()}},{passive:true});
  document.addEventListener('pointerleave',()=>{near=false;ask()});
