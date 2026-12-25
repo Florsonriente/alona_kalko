@@ -172,7 +172,7 @@ video.toy{display:block;height:300px;width:auto;cursor:pointer;mix-blend-mode:mu
     <i class="spk s1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg></i>
     <p class="pos">I manage brands, art direct campaigns<br>and build the websites myself.</p>
     
-    <p class="chip"><span id="chipTxt" hidden></span><a class="btn main" id="chipLink" href="#contact">I want her in my team</a></p>
+    <p class="chip"><span id="chipTxt" hidden></span><a class="btn main" id="chipLink" href="#contact">Say hello</a></p>
   </div>
 </section>
 
@@ -273,7 +273,6 @@ html.cc .stage:hover .dragb{opacity:0}
     <div class="aleft"><div class="apin" id="apin">
       <div class="intro" id="intro">
         <p>Ukrainian, based near Munich. Eight years building FMCG brands, art directing campaigns since 2022, and usually the one who opens the laptop and builds it.</p>
-        <p>Brand management taught me to think in plans and numbers. Curiosity makes me try what nobody has tried yet.</p>
         <ul class="langs" aria-label="Languages"><li class="tag">Ukrainian</li><li class="tag">German C1</li><li class="tag">English C1</li><li class="tag">French B2</li><li class="tag">Spanish B1</li></ul>
       </div>
       <video class="toy toyA" id="toyAbout" aria-hidden="true" muted playsinline preload="none" poster="site/anim2/jump.jpg"></video>
@@ -393,9 +392,7 @@ html.cc .stage:hover .dragb{opacity:0}
         <li>Key visuals and big ideas for pitches</li>
         <li>Moodboards and storyboards</li>
         <li>AI production and post-production</li>
-        <li>AI photo shoots</li>
-        <li>AI characters</li>
-        <li>AI worlds</li>
+        <li>AI photo shoots, characters and worlds</li>
         <li>AI demo parts: scientific processes explained beautifully</li>
       </ul>
       <p class="sktl">Tools</p>
@@ -409,7 +406,6 @@ html.cc .stage:hover .dragb{opacity:0}
         <li>Category mapping research</li>
         <li>Copywriting, sharpened with AI</li>
         <li>Confident in front of a room, from stage to pitch</li>
-        <li>Five languages, at home in multicultural teams</li>
       </ul>
       <p class="sktl">Languages</p>
       <p class="sktags"><span>Ukrainian</span><span>English C1</span><span>German C1</span><span>French B2</span><span>Spanish B1</span></p>
@@ -432,7 +428,7 @@ html.cc .stage:hover .dragb{opacity:0}
 </style>
 <i class="mk" data-for="work"></i><section class="workS stack flow" id="work">
   <p class="eyebrow">Work</p>
-  <h2 class="disp">Selected work <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.2 12.5 27.5 18.8 40 20 27.5 21.2 21.2 27.5 20 40 18.8 27.5 12.5 21.2 0 20 12.5 18.8 18.8 12.5 20 0Z"/></svg></h2>
+  <h2 class="disp">Projects on fire <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.2 12.5 27.5 18.8 40 20 27.5 21.2 21.2 27.5 20 40 18.8 27.5 12.5 21.2 0 20 12.5 18.8 18.8 12.5 20 0Z"/></svg></h2>
   <div class="zbar" role="tablist" aria-label="Choose a side"></div>
   <div id="groups"></div>
 </section>
@@ -707,7 +703,7 @@ const about=document.getElementById('about'),work=document.getElementById('work'
  mood=document.getElementById('mood'),brk=document.getElementById('brk');
 const contact=document.getElementById('contact');
 const pairs=[].filter(x=>x[0]&&x[1]).map(([a,b])=>{const d=document.createElement('div');d.className='cdim';a.appendChild(d);return {a,b,d}});
-const panels=[mood,brk].filter(Boolean);
+const panels=[];
 let rq=0;const run=()=>{rq=0;const H=innerHeight,w=wide();
  pairs.forEach(({a,b,d})=>{if(!w){a.style.transform='';a.style.visibility='';d.style.opacity=0;return}
   const p=cl(1-b.getBoundingClientRect().top/H);
@@ -781,7 +777,7 @@ const head=(h)=>{const sec=h.closest('section');if(!sec)return;h.classList.add('
 /* v9: one fixed line in the hero */
 .act .aw.hm{font-size:var(--f6)!important;font-stretch:125%!important;font-weight:900!important;line-height:.9!important;letter-spacing:-.03em!important;pointer-events:none!important;margin:0}
 .act .aw.hm span{opacity:1!important;transform:none!important}
-.hdeco.dt{display:none!important}
+.hdeco.dt,.hdeco.b1,.hdeco.b2{display:none!important}
 @media(min-width:901px){.act{top:34%}.stage{--fh:min(85.5svh,1045px)!important}.hdeco.b2{top:48%!important}}
 .stage,.stage *{-webkit-user-select:none;user-select:none}
 @media(max-width:900px){.act .aw.hm{font-size:clamp(34px,10vw,56px)!important}.act{bottom:calc(var(--btn) + var(--s6) + 56px)!important}}
@@ -883,7 +879,7 @@ const noise=(i,j,t)=>{const v=Math.sin(i*12.9898+j*78.233+t)*43758.5453;return v
 const nav=document.querySelector('.nav'),NY=28;
 const draw=now=>{raf=0;const t=now/600;let live=false,dark=false;
  for(const o of P){if(innerWidth<=900){if(o.p){o.p=0;o.x.clearRect(0,0,o.w,o.h)}continue}
-  const p=cl(1-o.b.getBoundingClientRect().top/innerHeight);
+  const p=cl(1-o.b.getBoundingClientRect().top/(innerHeight*.35));
   if(p<=0||p>=1){if(o.p!==p){o.p=p;const W=o.a.clientWidth,H=o.a.clientHeight;if(o.w!==W||o.h!==H){o.cv.width=o.w=W;o.cv.height=o.h=H}o.x.clearRect(0,0,W,H)}continue}
   o.p=p;live=true;const W=o.a.clientWidth,H=o.a.clientHeight;if(o.w!==W||o.h!==H){o.cv.width=o.w=W;o.cv.height=o.h=H}
   /* a field of coloured dots grows down over the whole visible block; the dots never merge into a fill,
@@ -896,9 +892,12 @@ const draw=now=>{raf=0;const t=now/600;let live=false,dark=false;
   x.beginPath();
   for(let j=Math.floor(vt/st);j*st<edge+band&&j*st<vb+st;j++){const y0=j*st+st/2;
    for(let i=0;i*st<W;i++){const x0=i*st+st/2+(j%2?st/2:0),n=noise(i,j,0),fall=y0<=full?0:(y0-full)/(band*(.7+n*.6));
-    if(fall>1)continue;let rad=r0*Math.pow(1-cl(fall),1.4)*fade*(.8+.2*Math.sin(t+n*6.28));if(rad<.6)continue;
+    if(fall>1)continue;let rad=r0*Math.pow(1-cl(fall),1.4)*fade*(.8+.2*Math.sin(t+n*6.28));
+    /* towards the bottom of the block the dots get smaller, so the field ends softly with whole dots, never a cut edge */
+    rad*=Math.pow(cl((H-y0)/(st*(3+n*3))),.9);if(rad<.6)continue;
     let px=x0,py=y0+Math.sin(t*.8+n*9)*2;const dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy);
     if(d<R){const f=(1-d/R)**2;px+=dx/(d||1)*f*46;py+=dy/(d||1)*f*46;rad*=1-f*.6}
+    px=Math.min(W-rad-1,Math.max(rad+1,px));py=Math.min(H-rad-1,Math.max(rad+1,py));
     x.moveTo(px+rad,py);x.arc(px,py,rad,0,6.283)}}
   x.fill()}
  if(nav)nav.classList.toggle('ondark',dark);
@@ -1018,7 +1017,7 @@ const EDU=[
   {k:'Workshop',h:'AI Web Designer',p:'Ponomar Academy · August 2026',c:G+'1FPEDIgOUiDXKoy_1Xzw7niUQ4uOG2i3p/view'}]},
  {z:'Art Direction & Design',items:[
   {k:'Course',h:'Media Design',p:'Wildner Akademie · 2019–2022',c:CERT},
-  {k:'Course',h:'High-level design',p:'Ponomar Academy · ongoing: typography, contrast, rhythm'}]}
+  {k:'Course',h:'AI Web Design',p:'Ponomar Academy · ongoing: design (typography, contrast, rhythm), web design and AI tools'}]}
 ];
 const DIM={'gliss-kur':[960,540],'syoss':[1280,720],'weleda':[1280,720],'torino':[1280,720]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1032,12 +1031,12 @@ const field=(l,v,cl='')=>v?`<div class="f ${cl}"><h5>${l}</h5>${Array.isArray(v)
 document.querySelector('.zbar').innerHTML=Z.map((z,zi)=>`<button role="tab" id="t${zi}" aria-controls="g${zi}" aria-selected="${zi===0}">${esc(z.name)}<span class="zs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg></span></button>`).join('');
 document.getElementById('groups').innerHTML=Z.map((z,zi)=>{
  const list=CASES.filter(c=>c.z===zi);let num=0;
- return `<div class="group" id="g${zi}" role="tabpanel" aria-labelledby="t${zi}"${zi?' hidden':''}><p class="glead">${esc(z.long)}. Open a project to see the details.</p><div class="list">`+
+ return `<div class="group" id="g${zi}" role="tabpanel" aria-labelledby="t${zi}"${zi?' hidden':''}><div class="list">`+
  list.map(c=>{num++;
   const pk=(c.media||[]).map(m=>m.i?W+m.i+'.jpg':m.v?W+m.v+'.jpg':m.p||'').filter(Boolean);
   return `<article class="case" data-peek="${esc(pk.slice(0,3).join(' '))}"><button class="sum" aria-expanded="false"><span class="n">${String(num).padStart(2,'0')}</span><h4 class="cond">${esc(c.t)}</h4><span class="k">${esc(c.k)}</span><span class="pm" aria-hidden="true"></span></button><div class="panel">
   <div class="body${c.media?'':' solo'}"><div class="txt"><p class="sub">${esc(c.sub)}</p>${c.role?`<p class="role">My role: ${esc(c.role)}</p>`:''}
-  ${field('Task',c.task)}${field('Problem',c.prob)}${field('Insight',c.ins)}${field('What I did',c.did)}${field('Skills',c.sk)}${field('Result',c.res,'res')}
+  ${field('Task',c.task)}${field('What I did',c.did)}${field('Result',c.res,'res')}
   ${c.url?`<a class="btn" href="${c.url}" target="_blank" rel="noopener">Open the site ↗</a>`:''}${c.link?`<a class="btn" href="${c.link.h}" target="_blank" rel="noopener">${esc(c.link.l)}</a>`:''}</div>${media(c)}</div></div></article>`}).join('')+`</div></div>`;
 }).join('');
 const SK=['Brand management','Positioning','Consumer research','Go-to-market','P&L','KPIs','Nielsen','Focus groups','Business case','Stakeholder management','Trade marketing','Sales promotion','Influencer marketing','TVC production','Key visuals','OOH','Campaign ideas','Copywriting','Storyboards','Moodboards','Post-production','Compositing','Video editing','AI visuals','Midjourney','Runway','Photoshop','Premiere','Social concepts','Corporate identity','Brand book','Visual storytelling','HTML','CSS','JavaScript','React','WordPress','Elementor','Claude','Vercel','UX','Information architecture','Conversion strategy','Project management','Typography','Oil painting','German','English','French','Spanish','Ukrainian'];
@@ -1261,13 +1260,13 @@ const sizeToys=()=>{
   S=Math.max(120,Math.min(innerHeight*.52,belowS,eduS,320));
   /* About: feet on the bottom line of the column, beside the text if there is room, otherwise under it */
   const hA=S*tA.m.h/(tA.m.feet-tA.m.top),wA=hA*tA.m.w/tA.m.h,bw=S*.46,cxA=side?al.width-bw/2:bw/2+4;
-  tA.el.style.height=hA+'px';tA.el.style.top=(al.height-hA*tA.m.feet/tA.m.h)+'px';tA.el.style.left=(cxA-wA*tA.m.cx/tA.m.w)+'px';
+  tA.el.style.height=hA+'px';tA.el.style.top=(al.height-hA*tA.m.feet/tA.m.h)+'px';tA.mir=true;tA.el.style.transform='scaleX(-1)';tA.el.style.left=(cxA-wA*(1-tA.m.cx/tA.m.w))+'px';
   /* Education: the same size, standing on the All certificates button */
   const ew=document.querySelector('.ewrap'),gap=10,SE=Math.max(S,Math.min(innerHeight*.78,700,b.top-sec.top-110)),hE=SE*tE.m.h/(tE.m.feet-tE.m.top),wE=hE*tE.m.w/tE.m.h,bc=b.left+b.width/2;
   const secR=sec.right-parseFloat(getComputedStyle(document.getElementById('education')).paddingRight),cxE=Math.min(secR-b.width/2,secR-.25*SE),cb=document.getElementById('certAll');cb.style.marginRight=Math.max(0,secR-(cxE+b.width/2))+'px';
   tE.el.style.height=hE+'px';tE.el.style.marginLeft='';tE.el.style.left=(cxE-sec.left-wE*tE.m.cx/tE.m.w)+'px';tE.el.style.top=(b.top-sec.top-gap-hE*tE.m.feet/tE.m.h)+'px';
   ew.style.setProperty('--toyw',Math.round(secR-cxE+wE*.3)+'px')}
- else{intro.style.maxWidth='';tA.el.style.height=Math.min(px(tA),innerHeight*.5)+'px';tA.el.style.top=tA.el.style.left='';
+ else{intro.style.maxWidth='';tA.el.style.height=Math.min(px(tA),innerHeight*.5)+'px';tA.el.style.top=tA.el.style.left='';tA.mir=false;tA.el.style.transform='';
   tE.el.style.height=Math.min(px(tE),innerHeight-56-160)+'px';tE.el.style.left=tE.el.style.top=tE.el.style.marginLeft=''}
  tC.el.style.height=Math.min(px(tC),wide?innerHeight-56-120:innerHeight*.45)+'px';
 };
@@ -1277,7 +1276,7 @@ sizeToys();if(document.fonts)document.fonts.ready.then(()=>{sizeToys();fitPanels
 const fl=document.getElementById('flyer'),fx=fl.getContext('2d'),JN=57,JW=398,JH=722,JAX=225,JAY=560,JSTAND=305,jfr=[];
 let jLoaded=false;const jLoad=()=>{if(jLoaded)return;jLoaded=true;for(let i=0;i<JN;i++){const im=new Image();im.src=`site/anim2/fly/${String(i).padStart(2,'0')}.jpg`;jfr.push(im)}};
 const fit=()=>{const d=Math.min(2,devicePixelRatio||1);fl.width=innerWidth*d;fl.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
-const seatT=t=>{const r=t.el.getBoundingClientRect();return{x:r.left+r.width*t.m.cx/t.m.w,y:r.top+r.height*t.m.feet/t.m.h,h:r.height*(t.m.feet-t.m.top)/t.m.h}};
+const seatT=t=>{const r=t.el.getBoundingClientRect();return{x:r.left+r.width*(t.mir?1-t.m.cx/t.m.w:t.m.cx/t.m.w),y:r.top+r.height*t.m.feet/t.m.h,h:r.height*(t.m.feet-t.m.top)/t.m.h}};
 const seatH=()=>{const r=box.getBoundingClientRect();return{x:r.left+r.width*291/620,y:r.top+r.height*680/720,h:r.height*HERO_FIG}};
 const cl=v=>Math.min(1,Math.max(0,v));
 const top=el=>el.getBoundingClientRect().top;
@@ -1416,5 +1415,14 @@ const open=()=>{const k=K[location.hash.slice(1)];if(k===undefined)return;
  const m=document.querySelector('.mk[data-for=work]');if(m)setTimeout(()=>scrollTo({top:m.getBoundingClientRect().top+scrollY,behavior:'instant'}),60)};
 addEventListener('load',()=>setTimeout(open,350));addEventListener('hashchange',open);})();
 </script>
+<style>
+/* v13: the project list starts right under the tabs */
+.group{padding-top:0!important}
+.list{border-top:0!important}
+/* an open project shows everything at once: no inner scrolling */
+@media(min-width:801px){.txt{overflow:visible!important}}
+/* hero: the figure stands a little further right, clear of the headline */
+@media(min-width:901px){.stage .world{left:60%!important}}
+</style>
 </body>
 </html>
