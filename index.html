@@ -1421,8 +1421,36 @@ addEventListener('load',()=>setTimeout(open,350));addEventListener('hashchange',
 .list{border-top:0!important}
 /* an open project shows everything at once: no inner scrolling */
 @media(min-width:801px){.txt{overflow:visible!important}}
+/* What I bring: the rows line up across the four columns, so the hairlines run at the same heights */
+@media(min-width:1101px){
+.skc{grid-template-rows:auto repeat(6,auto) auto auto;row-gap:0!important;column-gap:var(--gap)}
+.skcol{display:grid;grid-row:1/-1;grid-template-rows:subgrid;align-content:start}
+.skcol ul{display:contents}
+.skcol li{align-self:stretch;display:flex;align-items:flex-start}
+.skcol .sktl{grid-row:8;margin-top:var(--s4)}
+.skcol .sktags{grid-row:9;align-self:start}
+}
+/* the header floats: hidden while you read, it slides in when the cursor comes to the top of the screen */
+.nav{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease,background .3s ease,box-shadow .3s ease}
+html.navhide .nav{transform:translateY(-110%);opacity:0}
+/* with the header out of the way, sections no longer keep its height free at the top: more room for content */
+@media(hover:hover) and (pointer:fine) and (min-width:901px){:root{--nav:8px}.nav{height:56px}}
+html.navhide .zbar{top:0}
+html.navhide .zbar::before{display:none}
+.zbar{transition:top .35s cubic-bezier(.2,.8,.2,1)}
+.nav.float{background:var(--lime);box-shadow:0 1px 0 var(--hair);color:var(--ink)!important;pointer-events:auto}
 /* hero: the figure stands a little further right, clear of the headline */
 @media(min-width:901px){.stage .world{left:60%!important}}
 </style>
+<script>
+/* floating header: shown at the very top of the page, otherwise only while the cursor is near the top edge (or a nav link has focus) */
+(()=>{const nav=document.querySelector('.nav');if(!nav||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ const root=document.documentElement;let near=false,rq=0;
+ const upd=()=>{rq=0;const top=scrollY<40,show=top||near||nav.matches(':focus-within');root.classList.toggle('navhide',!show);nav.classList.toggle('float',show&&!top)};
+ const ask=()=>{if(!rq)rq=requestAnimationFrame(upd)};
+ addEventListener('pointermove',e=>{const n=e.clientY<(near?nav.offsetHeight+24:72);if(n!==near){near=n;ask()}},{passive:true});
+ document.addEventListener('pointerleave',()=>{near=false;ask()});
+ addEventListener('scroll',ask,{passive:true});nav.addEventListener('focusin',ask);nav.addEventListener('focusout',ask);upd()})();
+</script>
 </body>
 </html>
